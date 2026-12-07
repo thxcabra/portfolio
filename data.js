@@ -58,8 +58,8 @@ export const DATA = {
       kind: { pt: 'APP DE IA', en: 'AI APP' },
       pitch: { pt: 'Futebol europeu para buscar, comparar ou perguntar.', en: 'European football stats to search, compare or ask.' },
       text: {
-        pt: 'Dados de futebol chegam como tabelas cruas. O PitchIQ busca, perfila e compara jogadores da temporada 2025-26, ou responde perguntas no chat. A IA lê a pergunta; os números vêm dos dados.',
-        en: 'Football data arrives as raw tables. PitchIQ searches, profiles and compares 2025-26 players, or answers questions in a chat. The model reads the question; every number comes from the data.',
+        pt: 'Dados de futebol chegam como tabelas cruas. O PitchIQ busca, perfila e compara jogadores da temporada 2025-26, ou responde perguntas no chat. A IA lê a pergunta; os números vêm dos dados. Foi o protótipo do Media Solver, produto da Soccer Solver em que trabalho hoje.',
+        en: 'Football data arrives as raw tables. PitchIQ searches, profiles and compares 2025-26 players, or answers questions in a chat. The model reads the question; every number comes from the data. It was the prototype for Media Solver, the Soccer Solver product I work on today.',
       },
       stack: ['PYTHON', 'FASTAPI', 'REACT', 'GEMINI'],
       links: { repo: 'https://github.com/thxcabra/PitchIQ' },
