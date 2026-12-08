@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>João Cabral</title><base href="../">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Três cursores, três lados da mesma pessoa. Cada um desenha a sua parte e depois a apresenta. */
+*{box-sizing:border-box}:root{--joao:#1457ff;--cabral:#d42a14;--cabra:#8a3b00;--p:clamp(20px,3vw,48px);--v:20px}
+body{margin:0;background:#fff;color:#111;font:500 16px/1.4 'Instrument Sans',sans-serif}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:3px}img{display:block;width:100%}button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+#app{position:relative;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:clamp(20px,3.2vh,36px) clamp(40px,5vw,88px);max-width:max(900px,min(1560px,166vh));margin:auto;padding:clamp(20px,3.4vh,40px) var(--p) 14px;overflow:clip}
+header{grid-column:1/-1}
+h1{font-size:clamp(38px,min(6.2vw,10.5vh),104px);line-height:1;letter-spacing:-.05em;font-weight:700;min-height:1em}h1 span{display:inline-block}h1 .w{white-space:nowrap}
+header p{margin-top:10px;font-size:clamp(17px,1.4vw,21px)}
+h2{display:flex;align-items:center;height:30px;margin-bottom:12px;font-size:19px;font-weight:600;color:var(--c)}h2 i{flex:none;width:var(--w,90px)}
+.joao{--c:var(--joao)}.cabral{--c:var(--cabral)}.cabra{--c:var(--cabra)}
+section.joao{grid-row:2/4}.pj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--v)}.pj li{grid-column:span 2}.pj li:nth-child(-n+2){grid-column:span 3}
+.it{display:block;width:100%;text-decoration:none}.it .im{display:block;overflow:hidden;background:#eee}.pj img{aspect-ratio:16/10;object-fit:cover;object-position:top}.it b{display:block;margin-top:7px;font-weight:700;line-height:1.25}.pj li:nth-child(-n+2) b{font-size:20px}.it small{display:block;font-size:15px;line-height:1.3;color:#555}
+.it:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--c,#111);outline-offset:3px}
+.it:hover .im,.it:focus-visible .im{box-shadow:0 0 0 3px var(--c)}
+.cv{display:grid;gap:10px}.cv b{display:block;font-weight:700;line-height:1.25}.cv span{color:#555}.ct{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}.ct a{padding:10px 0;font-weight:700}
+.ds{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--v)}.ds .im{background:none!important}.ds img{height:clamp(110px,18vh,190px);object-fit:contain}.gb{margin-top:var(--v)}.gb img{aspect-ratio:1200/480;object-fit:cover}
+/* desenhar: a coisa aparece do canto para fora, na mão do cursor */
+.d{clip-path:inset(0 100% 100% 0)}
+.sel{position:absolute;z-index:8;border:2px solid var(--c);pointer-events:none}
+.cur{position:absolute;left:0;top:0;z-index:10;display:flex;pointer-events:none;will-change:transform}
+.cur svg{width:18px;height:20px;flex:none;fill:var(--c)}.cur img{width:26px;image-rendering:pixelated;margin:-16px 3px 0 0}.cur span{margin:9px 0 0 -3px;padding:2px 9px 3px;border-radius:3px;background:var(--c);color:#fff;font-size:15px;line-height:1.35;font-weight:600;white-space:nowrap}
+.cur.dir{flex-direction:row-reverse}
+dialog{border:0;padding:0;width:min(980px,94vw);max-height:94vh;background:#fff;color:inherit}dialog::backdrop{background:#111a}dialog>img{aspect-ratio:16/9;object-fit:cover;object-position:top}dialog.arte>img{aspect-ratio:auto;max-height:78vh;object-fit:contain}.fc{padding:22px 28px 26px}.fc h3{font-size:34px;letter-spacing:-.04em;line-height:1.1}.fc p{margin:8px 0;max-width:42rem;font-size:18px}.fc div{display:flex;gap:24px}.fc a,.fc button{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline}
+@media(max-width:899px){#app{display:block}header,.joao,.cabral{margin-bottom:40px}.pj{grid-template-columns:1fr 1fr}.pj li{grid-column:span 1!important}.pj li:nth-child(1),.pj li:nth-child(2){grid-column:1/-1!important}.pj li:nth-child(5){grid-column:1/-1!important}}
+</style></head><body><div id="app">
+<header><h1 aria-label="Oi, eu sou o João Cabral."></h1><p>Engenheiro de software. Quero trabalhar com esporte e dados.</p></header>
+<main style="display:contents"><section class="joao"><h2 aria-label="João programa"><i></i>programa</h2><ul class="pj"></ul></section>
+<section class="cabral"><h2 aria-label="Cabral trabalha"><i></i>trabalha</h2><div class="cv"></div></section>
+<section class="cabra"><h2 aria-label="Cabra desenha e joga"><i></i>desenha e joga</h2><ul class="ds"></ul><div class="gb"></div></section></main></div><dialog></dialog>
+<script type="module">
+import {projetos,empregos,contato} from '/direcoes/comum.js';
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app'),h1=$('h1'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,mouse=matchMedia('(hover: hover)').matches;
+// o que cada cursor diz quando você passa pela coisa
+const DIZ={Magnifyer:'a NBA inteira, em português',PitchIQ:'a IA lê a pergunta, o número vem dos dados','Site da MOIC':'o lead cai direto no CRM',CallSync:'a call vira tarefa no Notion',Furioso:'fala como torcedor da FURIA'};
+$('.pj').innerHTML=projetos.map((p,i)=>`<li><button class="it d" data-p="${i}" data-diz="${DIZ[p.nome]}"><span class="im"><img src="${p.shots[0]}" alt=""></span><b>${p.nome}</b><small>${p.frase}</small></button></li>`).join('');
+$('.cv').innerHTML=empregos.slice(0,2).map(e=>`<p class="d"><b>${e.papel}</b><span>MOIC Digital, ${e.quando}</span></p>`).join('')+`<p class="ct d"><a href="${contato.email}" data-diz="pode chamar">E-mail</a><a href="${contato.linkedin}" target="_blank" rel="noopener" data-diz="o currículo tá aqui">LinkedIn</a><a href="${contato.github}" target="_blank" rel="noopener" data-diz="o código tá aqui">GitHub</a></p>`;
+$('.ds').innerHTML=[['goat-ink','O bode do Cabral','esse sou eu'],['law-chopper','Law e Chopper, de One Piece, em nanquim','nanquim'],['pen-portrait','Retrato em caneta azul','caneta bic mesmo']].map(([f,a,t])=>`<li><button class="it d" data-arte="${f}" data-diz="${t}"><span class="im"><img src="assets/site/${f}.png" alt="${a}"></span></button></li>`).join('').replace('caneta bic mesmo','caneta azul');
+$('.gb').innerHTML='<a class="it d" href="jogar" data-diz="dá pra jogar, béé"><span class="im"><img src="assets/og.png" alt=""></span><b>Jogar este portfólio num GBA</b></a>';
+const seta='<svg viewBox="0 0 18 20"><path d="M1 1l16 8-7 2-3.500 7z"/></svg>';
+const C={};for(const[k,n,ic]of[['joao','joão',seta],['cabral','cabral',seta],['cabra','cabra','<img src="assets/site/goat-pixel.png" alt="">']]){const e=document.createElement('div');e.className='cur '+k;e.setAttribute('aria-hidden','true');e.innerHTML=ic+`<span>${n}</span>`;app.append(e);C[k]={e,n,x:0,y:0,t:$('span',e)}}
+const caixa=e=>{const a=app.getBoundingClientRect(),b=e.getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}};
+const EASE='cubic-bezier(.3,.1,.2,1)';
+function vai(c,x,y,ms=260){const de=getComputedStyle(c.e).transform;c.x=x;c.y=y;c.e.style.transform=`translate(${x}px,${y}px)`;c.an?.cancel();if(quieto||!ms)return Promise.resolve();c.an=c.e.animate([{transform:de==='none'?'translate(0,0)':de},{transform:c.e.style.transform}],{duration:ms,easing:EASE});return c.an.finished.catch(()=>{})}
+const casa=k=>{const b=caixa($(`section.${k} h2`));return[b.x,b.y-(k==='cabra'?4:7)]};
+function volta(k,ms=260){const c=C[k];c.t.textContent=c.n;c.e.classList.remove('dir');return vai(c,...casa(k),ms)}
+for(const k in C)$(`section.${k} h2`).style.setProperty('--w',C[k].e.offsetWidth+8+'px');
+async function desenha(k,e,ms){const c=C[k],b=caixa(e);await vai(c,b.x,b.y,90);const q=document.createElement('div');q.className='sel '+k;q.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;margin:0;display:block`;app.append(q);const o={duration:ms,easing:EASE,fill:'both'};
+ e.animate([{clipPath:'inset(0 100% 100% 0)'},{clipPath:'inset(0 0 0 0)'}],o);q.animate([{width:0,height:0},{width:b.w+'px',height:b.h+'px'}],o);await vai(c,b.x+b.w,b.y+b.h,ms);pronto(e);q.remove()}
+function pronto(e){e.getAnimations().forEach(a=>a.cancel());e.classList.remove('d')}
+const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+async function digita(c,t,v){h1.innerHTML='';let w=null;const n0=performance.now();for(let i=0;i<t.length;i++){if(t[i]===' '){h1.append(' ');w=null}else{if(!w){w=document.createElement('span');w.className='w';h1.append(w)}const s=document.createElement('span');s.className='l';s.textContent=t[i];w.append(s)}const u=caixa(h1.lastElementChild);vai(c,u.x+u.w,u.y+u.h*.7,0);const falta=n0+(i+1)*v-performance.now();if(falta>2)await dorme(falta)}}
+const FINAL='Oi, eu sou o João Cabral.';
+async function texto(){const c=C.cabral,g=C.cabra;await digita(c,'Desenvolvedor apaixonado',11);
+ const L=$$('.l',h1).reverse(),b0=caixa(L[0]);vai(g,app.clientWidth-90,b0.y+20,0);await vai(g,b0.x+b0.w,b0.y+b0.h*.5,220);c.t.textContent='ei!';
+ for(let i=0;i<L.length;i+=3){const b=caixa(L[i]);await vai(g,b.x,b.y+b.h*.5-(i%2)*8,36);L.slice(i,i+3).forEach(l=>l.style.visibility='hidden')}
+ const d=(async()=>{for(const e of $$('section.cabra .d'))await desenha('cabra',e,120);volta('cabra')})();
+ c.t.textContent='cabral';await digita(c,FINAL,13);for(const e of $$('section.cabral .d'))await desenha('cabral',e,100);volta('cabral');await d}
+async function projs(){for(const e of $$('section.joao .d'))await desenha('joao',e,190);volta('joao')}
+let montado=false;
+async function monta(){if(!quieto){for(const k in C)vai(C[k],...casa(k),0);await Promise.all([texto(),projs()])}fim()}
+function fim(){if(montado)return;montado=true;$$('.d').forEach(pronto);$$('.sel').forEach(e=>e.remove());h1.textContent=FINAL;for(const k in C)volta(k,200);document.body.dataset.pronto=Math.round(performance.now())}
+// depois: passou por uma coisa, o dono dela vem e comenta
+let sai=0;function aponta(a){if(!montado)return;clearTimeout(sai);const k=['joao','cabral','cabra'].find(k=>a.closest('.'+k)),c=C[k],alvo=$('.im',a)??a,b=caixa(alvo);for(const o in C)if(o!==k&&C[o].t.textContent!==C[o].n)volta(o);c.t.textContent=a.dataset.diz;const w=c.e.offsetWidth,emb=alvo!==a&&b.h>120;let x=emb?b.x+14:b.x+b.w*.4,y=emb?b.y+b.h-46:b.y+b.h-6;x=Math.max(4,Math.min(x,app.clientWidth-w-8));vai(c,x,y,220)}
+function larga(){clearTimeout(sai);sai=setTimeout(()=>{if(montado)for(const k in C)if(C[k].t.textContent!==C[k].n)volta(k)},180)}
+if(mouse)app.addEventListener('pointerover',e=>{const a=e.target.closest('[data-diz]');a?aponta(a):larga()});
+app.addEventListener('focusin',e=>{const a=e.target.closest('[data-diz]');if(a?.matches(':focus-visible'))aponta(a)});app.addEventListener('focusout',larga);app.addEventListener('pointerleave',larga);
+addEventListener('resize',()=>{fim();for(const k in C)volta(k,0)});
+const d=$('dialog');app.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),a=e.target.closest('[data-arte]');if(!p&&!a)return;d.className=a?'arte':'';if(p){const q=projetos[p.dataset.p];d.innerHTML=`<img src="${q.shots[0]}" alt=""><div class="fc"><h3>${q.nome}</h3><p>${q.texto}</p><div><a href="${q.link}" target="_blank" rel="noopener">${q.rotulo}</a><button>Fechar</button></div></div>`}else d.innerHTML=`<img src="assets/site/${a.dataset.arte}.png" alt=""><div class="fc"><div><button>Fechar</button></div></div>`;$('button',d).onclick=()=>d.close();d.showModal()});d.onclick=e=>{if(e.target===d)d.close()};
+// espera a fonte e o layout, no máximo 400 ms
+await Promise.race([document.fonts.ready,dorme(400)]);for(const k in C)$(`section.${k} h2`).style.setProperty('--w',C[k].e.offsetWidth+8+'px');
+$$('.it img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{if(montado)for(const k in C)volta(k,0)})});
+monta();
+</script></body></html>
