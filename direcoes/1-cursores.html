@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1. Cursores</title><base href="../">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#111;font:500 16px/1.35 'Instrument Sans',sans-serif}
+#tela{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+.it{position:absolute;touch-action:none;cursor:grab;transform-origin:0 0}.it.pega{cursor:grabbing;z-index:50!important}.it img{display:block;width:100%;pointer-events:none}
+.it.sel{outline:2px solid var(--c);outline-offset:3px}
+.frase{font-size:min(5vw,9vh);line-height:1;letter-spacing:-.045em;font-weight:700;max-width:64vw}
+.frase .sai{display:inline-block}
+.proj b{position:absolute;left:0;top:100%;margin-top:4px;font-weight:500;white-space:nowrap;background:#fff}
+.proj:focus-visible{outline:3px solid #111}
+.rod{font-size:17px;max-width:21rem}.rod a{color:inherit}
+.cur{position:absolute;left:0;top:0;z-index:100;pointer-events:none;transition:translate var(--t,.7s) cubic-bezier(.45,.05,.25,1)}
+.cur svg{display:block;width:22px;height:24px;fill:var(--c);stroke:#fff;stroke-width:1.5}
+.cur span{position:absolute;left:15px;top:20px;background:var(--c);color:#fff;padding:2px 8px;border-radius:3px;white-space:nowrap;font-size:14px}
+.cur em{position:absolute;left:15px;top:20px;background:var(--c);color:#fff;padding:8px 12px;border-radius:3px 14px 14px 14px;font-style:normal;width:max-content;max-width:15rem;font-size:15px;opacity:0}
+.cur.fala em{opacity:1}.cur.fala span{opacity:0}
+#cabra{--c:#8a3b00}#cabra img{width:54px;image-rendering:pixelated;display:block}#cabra span{left:48px;top:60px}#cabra em{left:50px;top:8px}
+#cabra.mastiga img{animation:m .25s steps(2) infinite}@keyframes m{50%{translate:0 -5px}}
+#pular{position:fixed;right:16px;bottom:14px;z-index:120;min-height:44px;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
+dialog{border:0;padding:0;max-width:min(60rem,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#fffd}dialog img{width:100%;display:block}dialog div{padding:20px 0}dialog h2{margin:0 0 8px;font-size:34px;letter-spacing:-.04em;line-height:1}dialog p{margin:0 0 10px;max-width:40rem}dialog button{font:inherit;background:none;border:0;text-decoration:underline;padding:10px 0;cursor:pointer}
+</style></head><body><main id="tela" aria-label="João Cabral, engenheiro de software"></main><button id="pular">Pular</button><dialog></dialog>
+<script type="module">
+import {projetos,contato,quero} from '/direcoes/comum.js';
+const tela=document.getElementById('tela'),W=()=>innerWidth,H=()=>innerHeight,fino=matchMedia('(min-width:800px)').matches,quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rapido=quieto,z=1;
+const dorme=ms=>rapido?Promise.resolve():new Promise(r=>{const t0=performance.now();(function f(){rapido||performance.now()-t0>=ms?r():requestAnimationFrame(f)})()});
+const seta='<svg viewBox="0 0 22 24"><path d="M2 2l17 8.5-8 2L7.500 21z"/></svg>';
+function cursor(nome,cor,html=seta){const e=document.createElement('div');e.className='cur';e.style.setProperty('--c',cor);e.innerHTML=html+`<span>${nome}</span><em></em>`;tela.append(e);e.x=W()/2;e.y=H()+80;e.style.translate=`${e.x}px ${e.y}px`;return e}
+const joao=cursor('joão, o dev','#1457ff'),cabral=cursor('cabral, o das redes','#e0321c'),cabra=cursor('cabra','#8a3b00','<img src="assets/site/goat-pixel.png" alt="">');cabra.id='cabra';
+async function vai(c,x,y,ms=700){c.style.setProperty('--t',(rapido?0:ms)+'ms');c.x=x;c.y=y;c.style.translate=`${x}px ${y}px`;await dorme(ms)}
+async function fala(c,t,ms=1500){c.querySelector('em').textContent=t;c.classList.add('fala');await dorme(ms);c.classList.remove('fala')}
+function poe(cls,html,x,y,w){const e=document.createElement('div');e.className='it '+cls;e.innerHTML=html;if(w)e.style.width=w+'px';e.x=x;e.y=y;e.r=0;mov(e);e.style.zIndex=++z;tela.append(e);return e}
+function mov(e){e.style.transform=`translate(${e.x}px,${e.y}px) rotate(${e.r}deg)`}
+async function leva(c,e,x,y,ms=800,dx=20,dy=20){await vai(c,e.x+dx,e.y+dy,500);e.style.setProperty('--c',getComputedStyle(c).getPropertyValue('--c'));e.classList.add('sel');if(!rapido)e.style.transition=`transform ${ms}ms cubic-bezier(.45,.05,.25,1)`;e.x=x;e.y=y;mov(e);await vai(c,x+dx,y+dy,ms);e.style.transition='';e.classList.remove('sel')}
+async function digita(c,el,t,v=42){let pal=null;for(const ch of t){if(ch===' '){el.append(' ');pal=null}else{if(!pal){pal=document.createElement('span');pal.style.whiteSpace='nowrap';el.append(pal)}pal.insertAdjacentHTML('beforeend',`<span class="sai">${ch}</span>`)}const u=(pal??el).getBoundingClientRect();c.style.setProperty('--t','60ms');c.style.translate=`${u.right}px ${u.bottom-10}px`;c.x=u.right;c.y=u.bottom;await dorme(v)}}
+// onde cada coisa termina: uma colagem, sem grade
+const alvo=fino?[[.36,.43,.29,-1],[.67,.07,.27,2],[.69,.5,.25,-2],[.41,.79,.16,1.5],[.61,.83,.13,-3]]:[[.05,.46,.52,-1],[.46,.56,.48,2],[.06,.67,.44,-2],[.56,.76,.36,1.5],[.14,.83,.3,-3]];
+async function roda(){
+ await dorme(500);
+ const f=poe('frase','',W()*.045,H()*.07);f.setAttribute('role','heading');f.setAttribute('aria-level','1');if(!fino)f.style.cssText+=';max-width:90vw;font-size:11vw';
+ await vai(joao,f.x,f.y+20,800);
+ await digita(joao,f,'Desenvolvedor apaixonado por tecnologia',34);
+ await Promise.all([vai(cabral,W()*.4,H()*.42,900),dorme(700)]);
+ await fala(cabral,'cara. ninguém fala assim.',1600);
+ // a cabra come a frase, letra por letra
+ cabra.x=W()+60;cabra.style.setProperty('--t','0ms');cabra.style.translate=`${W()+60}px ${H()*.1}px`;await dorme(60);
+ cabra.classList.add('mastiga');
+ const letras=[...f.querySelectorAll('.sai')].reverse();
+ for(let i=0;i<letras.length;i++){const b=letras[i].getBoundingClientRect();if(i%2===0)await vai(cabra,b.left-8,b.top-30,i?75:700);letras[i].style.visibility='hidden'}
+ cabra.classList.remove('mastiga');f.textContent='';fala(cabra,'béé.',1200);
+ vai(cabra,W()*.86,H()-150,1400);
+ await vai(joao,f.x,f.y+20,600);await digita(joao,f,'Oi, eu sou o João Cabral.',48);
+ const cards=[];const cw=Math.min(W()*.16,200);
+ await vai(joao,W()*.08,H()*.46,500);
+ for(let i=0;i<projetos.length;i++){const x=W()*.06+i*(cw*(fino?1.12:.8)),p=projetos[i],e=poe('proj',`<img src="${p.shots[0]}" alt="" style="aspect-ratio:16/10;object-fit:cover;object-position:top"><b>${p.nome}</b>`,x,H()*.46,cw);e.p=p;e.tabIndex=0;e.setAttribute('role','button');cards.push(e);await vai(joao,x+cw,H()*.46+cw*.62,220)}
+ await fala(joao,'pronto, cinco cards',1200);
+ await vai(cabral,W()*.3,H()*.62,500);await fala(cabral,'alinhado assim tem cara de IA',1700);
+ const quem=[cabral,joao,cabral,joao,cabral];
+ const move=async i=>{const[a,b,w,r]=alvo[i],e=cards[i];if(!rapido)e.style.transition='width .7s';e.r=r;e.style.width=W()*w+'px';await leva(quem[i],e,W()*a,H()*b,700);e.style.transition=''};
+ await Promise.all([(async()=>{for(const i of[0,2,4])await move(i)})(),(async()=>{for(const i of[1,3])await move(i)})()]);
+ const bh=H()*(fino?.62:.3),bode=poe('bode','<img src="assets/site/goat-ink.png" alt="O bode do Cabral">',-bh,H(),bh*.68);
+ await leva(cabral,bode,fino?W()*.05:W()*.62,fino?H()-bh*.8:H()*.17,900,bh*.3,bh*.3);
+ const rod=poe('rod',`Engenheiro de software. ${quero}<br><a href="${contato.email}">e-mail</a> · <a href="${contato.linkedin}">linkedin</a> · <a href="${contato.github}">github</a> · <a href="jogar">jogar o portfólio</a>`,fino?W()*.045:W()*.05,fino?H()*.25:H()*.2);if(!fino)rod.style.width='54vw';
+ await vai(joao,rod.x+230,rod.y+70,500);
+ await fala(joao,'agora é contigo. pode bagunçar.',1600);
+ document.getElementById('pular').remove();
+ vai(joao,-200,H()*.3,1500);vai(cabral,W()+200,H()*.6,1500);
+ vivo(cards.concat(bode,rod));
+}
+// depois: o visitante também é um cursor, e a cabra mexe no que estiver quieto
+function vivo(coisas){
+ if(fino&&!quieto){const eu=cursor('você','#111');eu.querySelector('svg').style.visibility='hidden';eu.style.setProperty('--t','0ms');addEventListener('pointermove',e=>eu.style.translate=`${e.clientX}px ${e.clientY}px`)}
+ if(quieto){cabra.remove();return}
+ cabra.style.pointerEvents='auto';cabra.style.cursor='pointer';cabra.onclick=()=>fala(cabra,['béé.','ô.','tô trabalhando.'][Math.random()*3|0]);
+ (async function passeia(){for(;;){rapido=false;await dorme(5200+Math.random()*4000);const e=coisas[Math.random()*5|0];if(!e||e.classList.contains('pega')||document.querySelector('dialog[open]'))continue;const b=e.getBoundingClientRect();await vai(cabra,b.left-30,b.bottom-80,1500);cabra.classList.add('mastiga');for(let i=0;i<9;i++){e.x+=5;e.r+=.35;mov(e);await vai(cabra,cabra.x+5,cabra.y,90)}cabra.classList.remove('mastiga')}})();
+}
+let pego=null;
+tela.addEventListener('pointerdown',e=>{const i=e.target.closest('.it');if(!i||e.target.closest('a'))return;pego={i,x:e.clientX,y:e.clientY,ox:i.x,oy:i.y,m:0};i.style.transition='';i.style.zIndex=++z;i.classList.add('pega');i.setPointerCapture(e.pointerId)});
+tela.addEventListener('pointermove',e=>{if(!pego)return;pego.m=Math.max(pego.m,Math.hypot(e.clientX-pego.x,e.clientY-pego.y));pego.i.x=pego.ox+e.clientX-pego.x;pego.i.y=pego.oy+e.clientY-pego.y;mov(pego.i)});
+const d=document.querySelector('dialog');
+function abre(p){d.innerHTML=`<img src="${p.shots[0]}" alt=""><div><h2>${p.nome}</h2><p>${p.texto}</p><a href="${p.link}" target="_blank" rel="noopener">${p.rotulo}</a> &nbsp; <button>Fechar</button></div>`;d.querySelector('button').onclick=()=>d.close();d.showModal()}
+addEventListener('pointerup',()=>{if(!pego)return;pego.i.classList.remove('pega');if(pego.m<5&&pego.i.p)abre(pego.i.p);pego=null});
+addEventListener('pointercancel',()=>{pego?.i.classList.remove('pega');pego=null});
+addEventListener('keydown',e=>{const p=document.activeElement?.p;if(p&&e.key==='Enter')abre(p)});
+document.getElementById('pular').onclick=()=>{rapido=true};
+roda();
+</script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. Olheiro</title><base href="../">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1d12;color:#fff;font:bold 15px/1.3 Verdana,Tahoma,sans-serif}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#06210f88,#02150a88),url(assets/site/me-night.jpg) 50% 25%/cover;filter:grayscale(1) contrast(1.15) brightness(.8)}body::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a4a2455}
+.app{display:grid;grid-template:auto 1fr auto/170px 1fr;gap:8px;height:100%;padding:8px;max-width:1280px;margin:auto}
+.topo{grid-column:1/-1;display:flex;align-items:stretch;background:#6a3bf0;border:2px solid;border-color:#a88cff #33158f #33158f #a88cff}
+.topo h1{flex:1;margin:0;padding:8px 14px;font-size:clamp(18px,2.6vw,30px);line-height:1.1;text-shadow:2px 2px 0 #0008}.topo small{display:block;font-size:14px;color:#ffe94a}
+.topo time{padding:8px 14px;text-align:right;color:#ffe94a;font-size:14px}
+menu{margin:0;padding:0;display:flex;flex-direction:column;gap:5px;list-style:none}
+.b{display:flex;align-items:center;min-height:44px;width:100%;padding:4px 10px;background:#23305f;color:#fff;border:2px solid;border-color:#5a6cb5 #0c1230 #0c1230 #5a6cb5;font:inherit;text-align:left;text-decoration:none;cursor:pointer}.b:hover{color:#ffe94a}.b:active,.b[aria-current]{border-color:#0c1230 #5a6cb5 #5a6cb5 #0c1230;background:#0f1738;color:#ffe94a}
+.b.v{background:#a3151f;border-color:#e0545d #4d060b #4d060b #e0545d;margin-top:auto}
+main{background:#0008;overflow:auto;padding:14px 18px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 34px}.at{display:flex;justify-content:space-between;padding:3px 0}.at b{color:#7dff5c}.at b.x{color:#ffe94a}.at span{text-transform:capitalize}
+h2{margin:0 0 10px;font-size:17px;color:#ffe94a}h2:not(:first-child){margin-top:20px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px 6px 0;vertical-align:top}th{color:#8fd0ff}tr:nth-child(even) td{background:#ffffff0d}tr[tabindex]{cursor:pointer}tr[tabindex]:hover td{color:#ffe94a}
+p{margin:0 0 10px;max-width:46rem;font-weight:normal}
+.lance{grid-column:1/-1;min-height:54px;display:grid;place-items:center;padding:8px 14px;background:#111c44;border:2px solid;border-color:#5a6cb5 #0c1230 #0c1230 #5a6cb5;font-size:clamp(15px,2vw,21px);text-align:center}.lance.gol{animation:p .22s steps(2) 7;background:#ffe94a;color:#a3151f}@keyframes p{50%{background:#a3151f;color:#ffe94a}}
+.jogo img{width:min(100%,760px);display:block;margin:0 0 12px;border:2px solid #fff5}.jogo a{color:#ffe94a}
+:focus-visible{outline:2px solid #ffe94a;outline-offset:1px}
+@media(max-width:720px){.app{grid-template:auto auto 1fr auto/1fr;height:100%}menu{flex-direction:row;overflow-x:auto}.b{flex:none;width:auto;white-space:nowrap}.b.v{margin:0}.cols{grid-template-columns:1fr}.topo time{display:none}td,th{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.lance.gol{animation:none}}
+</style></head><body><div class="app"><header class="topo"><h1>João Cabral <small>Engenheiro de Software · MOIC Digital · Palhoça, SC</small></h1><time></time></header><menu></menu><main tabindex="-1"></main><div class="lance" aria-live="polite">Sem proposta no momento. O jogador quer jogar com esporte e dados.</div></div>
+<script type="module">
+import {projetos,sobre,quero,empregos,estudos,golpes,contato} from '/direcoes/comum.js';
+const main=document.querySelector('main'),lance=document.querySelector('.lance'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nome=n=>({LLMS:'LLMs',GCP:'Google Cloud',TYPESCRIPT:'TypeScript'}[n]??n.toLowerCase());
+const at=(n,v)=>`<div class="at" title="${n.texto??''}"><span>${n}</span><b class="${v>=18?'x':''}">${v}</b></div>`;
+const T={
+ Ficha:()=>`<h2>Atributos</h2><div class="cols">${golpes.map(x=>at(nome(x.nome),x.nota)).join('')}</div><h2>Relatório do olheiro</h2>${sobre.map(t=>`<p>${t}</p>`).join('')}<p>${quero}</p><h2>Posição</h2><p>Engenheiro de software. Português nativo, inglês fluente.</p>`,
+ Partidas:()=>`<h2>Partidas (escolhe uma para assistir)</h2><table><tr><th>Ano</th><th>Projeto</th><th>O que foi</th></tr>${projetos.map((p,i)=>`<tr tabindex="0" data-j="${i}"><td>${p.ano}</td><td>${p.nome}</td><td style="font-weight:normal">${p.frase}</td></tr>`).join('')}</table>`,
+ Carreira:()=>`<h2>Histórico</h2><table><tr><th>Temporada</th><th>Clube</th><th>Função</th></tr>${empregos.map(e=>`<tr><td>${e.quando}</td><td>${e.onde}</td><td>${e.papel}</td></tr>`).join('')}</table><h2>Categorias de base</h2><table>${estudos.map(e=>`<tr><td>${e.quando}</td><td>${e.onde}</td><td>${e.papel}</td></tr>`).join('')}</table>`,
+};
+const menu=document.querySelector('menu');Object.keys(T).forEach(k=>menu.insertAdjacentHTML('beforeend',`<li><button class="b" data-t="${k}">${k}</button></li>`));
+menu.insertAdjacentHTML('beforeend',`<li><a class="b" href="jogar">Concentração (GBA)</a></li><li><a class="b" href="${contato.github}" target="_blank" rel="noopener">Observar (GitHub)</a></li><li><a class="b" href="${contato.linkedin}" target="_blank" rel="noopener">Empresário (LinkedIn)</a></li><li style="margin-top:auto"><a class="b v" href="${contato.email}">Fazer proposta</a></li>`);
+document.querySelector('time').innerHTML=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace(',','<br>');
+let vez=0;const espera=ms=>new Promise(r=>setTimeout(r,quieto?0:ms));
+function ir(k){vez++;lance.className='lance';main.innerHTML=T[k]();main.scrollTop=0;menu.querySelectorAll('[data-t]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.t===k))}
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)ir(b.dataset.t)});
+// a narração em texto: os lances são os fatos do projeto
+const NARRA={Magnifyer:['Cabral recebe no campo de ataque...','Ele tem placar, tabela, playoffs e draft...','e toca TUDO em português!'],PitchIQ:['Vem um monte de tabela crua pelo meio...','Cabral domina, compara os jogadores...','a IA lê a pergunta, o número vem dos dados...'],'Site da MOIC':['A agência precisa de um site...','Cabral abre na ponta com cases e blog...','e o lead vai direto pro CRM!'],CallSync:['Acabou a call e ninguém anotou nada...','CallSync ouve o áudio inteiro...','cruza com o histórico, manda pro Notion...'],Furioso:['Desafio técnico da FURIA...','O bot entra falando como torcedor...','mas confere na web antes de cravar!']};
+async function assiste(i){const p=projetos[i],v=++vez;main.innerHTML=`<h2>${p.nome}</h2>`;for(const t of NARRA[p.nome]){lance.className='lance';lance.textContent=t;await espera(1250);if(v!==vez)return}lance.textContent=`GOL DE CABRAL! ${p.nome.toUpperCase()}!`;lance.className='lance gol';main.innerHTML=`<div class="jogo"><h2>${p.nome} (${p.ano})</h2><img src="${p.shots[0]}" alt=""><p>${p.texto}</p><p><a href="${p.link}" target="_blank" rel="noopener">${p.rotulo}</a></p><button class="b" data-volta style="width:auto">Voltar às partidas</button></div>`}
+main.addEventListener('click',e=>{const r=e.target.closest('[data-j]');if(r)assiste(+r.dataset.j);if(e.target.closest('[data-volta]'))ir('Partidas')});
+main.addEventListener('keydown',e=>{const r=e.target.closest('[data-j]');if(r&&e.key==='Enter')assiste(+r.dataset.j)});
+ir('Ficha');
+</script></body></html>

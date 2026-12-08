@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4. Procura-se</title><base href="../">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#111;font:16px/1.35 Arial,Helvetica,sans-serif;touch-action:none}
+#muro{position:fixed;inset:0;background:#77736a;--x:50vw;--y:45vh}
+#muro>canvas{position:absolute;inset:0;width:100%;height:100%}
+.papel{position:absolute;background:#f4f3ee;box-shadow:0 2px 5px #0007;rotate:var(--r,0deg);border:0;padding:0;font:inherit;text-align:left;color:inherit;cursor:pointer}.papel img{display:block;width:100%}
+.papel::before,.papel::after{content:'';position:absolute;top:-9px;width:46px;height:20px;background:#d9cf9fcc;rotate:-38deg;left:-18px}.papel::after{left:auto;right:-18px;rotate:38deg}
+.foto{padding:7px}.print b{display:block;padding:6px 8px;font-size:15px}
+#cartaz{width:min(30vw,43vh);min-width:250px;left:50%;top:7vh;translate:-50% 0;padding:2vh 1.4vw 0;text-align:center;cursor:default;z-index:3}
+#cartaz{container-type:inline-size}#cartaz h1{font:900 12.6cqw/1 'Arial Black',Arial,sans-serif;letter-spacing:-.06em;margin:0 0 1vh;white-space:nowrap}#cartaz img{width:62%;margin:0 auto;aspect-ratio:1/1.08;object-fit:cover;object-position:top}
+#cartaz p{margin:1vh 0;font-size:clamp(14px,1.9vh,18px);line-height:1.3}#cartaz p.g{font-weight:700;font-size:clamp(16px,2.5vh,23px)}
+.tiras{display:flex;margin:1.4vh -1.4vw 0;border-top:2px dashed #999}.tiras a{flex:1;writing-mode:vertical-rl;rotate:180deg;display:flex;align-items:center;justify-content:flex-start;height:17vh;padding:10px 0;font-size:clamp(13px,1.7vh,16px);font-weight:700;color:#111;text-decoration:none;border-left:2px dashed #999;background:#f4f3ee;transform-origin:50% 100%;transition:transform .25s,opacity .4s}.tiras a:last-child{border:0}@media(hover:hover){.tiras a:hover{transform:rotate(5deg) translateY(-7px)}}.tiras a.foi{transform:translateY(-40vh) rotate(30deg);opacity:0}
+#luz{position:fixed;inset:0;pointer-events:none;z-index:20;background:radial-gradient(circle 46vmin at var(--x) var(--y),#ffdf9a14 0,#ffdf9a0a 38%,#0007 66%,#040405ee 100%);transition:opacity .15s}
+.claro #luz{opacity:0}
+#int{position:absolute;right:5vw;top:44vh;width:62px;height:96px;border:0;padding:0;background:#dedbd0;border-radius:4px;box-shadow:0 2px 4px #0008;cursor:pointer;z-index:4}#int i{position:absolute;left:19px;top:24px;width:24px;height:46px;background:linear-gradient(#f8f6ee 50%,#bbb7aa 50%);border:1px solid #918d80}.claro #int i{background:linear-gradient(#bbb7aa 50%,#f8f6ee 50%)}
+#bode{position:absolute;z-index:2;width:15vmin;pointer-events:none}#bode img{width:100%;display:block}#bode.p img{image-rendering:pixelated}
+.gba{left:5vw;bottom:0;width:min(21vw,34vh);z-index:4;position:absolute}.gba img{width:100%;display:block;border-radius:4px}
+#diz{position:fixed;left:0;right:0;bottom:2.5vh;text-align:center;color:#fff;z-index:30;pointer-events:none;font-size:18px;text-shadow:0 0 6px #000;transition:opacity .6s}
+dialog{border:0;padding:0;background:#f4f3ee;width:min(50rem,94vw);max-height:92vh;overflow:auto;touch-action:auto}dialog::backdrop{background:#000c}dialog img{width:100%;display:block}dialog div{padding:18px 22px}dialog h2{margin:0 0 8px;font:900 30px/1 'Arial Black',Arial}dialog p{margin:0 0 10px}dialog button,dialog a{font:inherit;font-weight:700;background:none;border:0;padding:10px 16px 10px 0;color:#111;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){#cartaz{top:15vh;width:66vw}.tiras{margin-inline:-1.4vw}.tiras a{height:15vh}#int{right:8px;top:72vh}}
+</style></head><body><div id="muro"><canvas aria-hidden="true"></canvas></div><div id="luz"></div><div id="diz" aria-live="polite">mexe a lanterna</div><dialog></dialog>
+<script type="module">
+import {projetos,sobre,contato} from '/direcoes/comum.js';
+const m=document.getElementById('muro'),luz=document.getElementById('luz'),diz=document.getElementById('diz'),d=document.querySelector('dialog'),cel=innerWidth<=700;
+// a parede: reboco, manchas e rachadura
+const c=m.querySelector('canvas'),g=c.getContext('2d');function parede(){c.width=innerWidth;c.height=innerHeight;let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;g.fillStyle='#8c887d';g.fillRect(0,0,c.width,c.height);for(let i=0;i<70;i++){const x=r()*c.width,y=r()*c.height,k=40+r()*260,q=g.createRadialGradient(x,y,0,x,y,k);q.addColorStop(0,r()>.5?'#5d584e2e':'#b5b0a32e');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,c.width,c.height)}for(let i=0;i<c.width*c.height/70;i++){g.fillStyle=r()>.5?'#ffffff16':'#0000001c';g.fillRect(r()*c.width,r()*c.height,1+r()*2,1+r()*2)}g.strokeStyle='#35322b';g.lineWidth=1.6;g.beginPath();let x=c.width*.76,y=0;g.moveTo(x,y);while(y<c.height*.55){x+=(r()-.45)*26;y+=8+r()*18;g.lineTo(x,y)}g.stroke();g.fillStyle='#3a2a1c';g.fillRect(0,c.height*.93,c.width,c.height*.07);g.fillStyle='#241a11';g.fillRect(0,c.height*.93,c.width,4)}parede();addEventListener('resize',parede);
+const poe=(h)=>{m.insertAdjacentHTML('beforeend',h);return m.lastElementChild};
+const pos=(a)=>`left:${a[0]}vw;top:${a[1]}vh;width:${a[2]}${cel?'vw':'vmin'};--r:${a[3]}deg`;
+const PP=cel?[[3,3,36,-4],[58,4,38,3],[2,71,38,3],[46,74,32,-3],[4,86,34,2]]:[[5,8,36,-3],[70,6,35,2.5],[7,42,31,2],[70,60,32,-2],[28,79,25,-4]];
+projetos.forEach((p,i)=>{const e=poe(`<button class="papel print" style="${pos(PP[i])}"><img src="${p.shots[0]}" alt="" style="aspect-ratio:16/10;object-fit:cover;object-position:top"><b>${p.nome}</b></button>`);e.onclick=()=>abre(`<img src="${p.shots[0]}" alt=""><div><h2>${p.nome}</h2><p>${p.texto}</p><a href="${p.link}" target="_blank" rel="noopener">${p.rotulo}</a><button>Voltar</button></div>`)});
+if(!cel)[['assets/site/me-kid.jpg',[25,9,19,4]],['assets/site/me-night.jpg',[25.5,40,14,-5]],['assets/site/poster-cbjr.jpg',[70,36,19,3]],['assets/site/pen-portrait.png',[83,40,13,-3]],['assets/site/law-chopper.png',[57,77,12,4]]].forEach(([s,a])=>{const e=poe(`<button class="papel foto" aria-label="Ver a imagem" style="${pos(a)}"><img src="${s}" alt=""></button>`);e.onclick=()=>abre(`<img src="${s}" alt=""><div><button>Voltar</button></div>`)});
+const cz=poe(`<section class="papel" id="cartaz"><h1>PROCURA-SE</h1><img src="assets/site/me-night.jpg" alt="João Cabral"><p class="g">vaga com esporte e dados</p><p>João Cabral, engenheiro de software, Palhoça, SC. Atende por Cabral, Cabra ou GOAT. <a href="#" id="mais" style="color:inherit">Mais sinais</a></p><div class="tiras"><a href="${contato.email}">E-mail</a><a href="${contato.linkedin}">LinkedIn</a><a href="${contato.github}">GitHub</a><a href="jogar">Jogar o GBA</a><a href="${contato.email}">E-mail</a><a href="${contato.linkedin}">LinkedIn</a></div></section>`);
+cz.querySelector('#mais').onclick=e=>{e.preventDefault();abre(`<div><h2>Mais sinais</h2>${sobre.map(t=>`<p>${t}</p>`).join('')}<button>Voltar</button></div>`)};
+cz.querySelectorAll('.tiras a').forEach(a=>a.onclick=e=>{e.preventDefault();a.classList.add('foi');setTimeout(()=>{location.href=a.href},450)});
+const it=poe('<button id="int" aria-label="Interruptor"><i></i></button>');
+function abre(h){d.innerHTML=h;d.querySelector('button').onclick=()=>d.close();d.showModal()}
+d.onclick=e=>{if(e.target===d)d.close()};
+let lx=innerWidth/2,ly=innerHeight*.4,tx=lx,ty=ly;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});addEventListener('pointerdown',e=>{tx=e.clientX;ty=e.clientY});
+m.addEventListener('focusin',e=>{const b=e.target.getBoundingClientRect();tx=b.left+b.width/2;ty=b.top+b.height/2});
+// o bode: só se mexe quando você não está olhando. cada vez mais perto.
+const bode=poe('<div id="bode"><img src="assets/site/goat-ink.png" alt=""></div>');
+const onde=cel?[[70,40,18],[4,46,24],[74,56,30],[2,55,40]]:[[44,78,13],[91,12,13],[1,62,17],[58,48,20],[84,52,28],[2,30,40]];
+let k=0,visto=false,fora=0;function muda(){const a=onde[k%onde.length];bode.style.left=a[0]+'vw';bode.style.top=a[1]+'vh';bode.style.width=a[2]+(cel?'vw':'vmin')}muda();
+const falas=['mexe a lanterna','','esse bode não tava ali','','ele tá chegando perto','','acha o interruptor'];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ant=0;(function f(t){const dt=Math.min(60,t-ant);ant=t;lx+=(tx-lx)*.16;ly+=(ty-ly)*.16;const j=quieto?0:Math.sin(t/90)*1.2;document.documentElement.style.setProperty('--x',lx+j+'px');document.documentElement.style.setProperty('--y',ly+'px');
+ const b=bode.getBoundingClientRect(),dist=Math.hypot(b.left+b.width/2-lx,b.top+b.height/2-ly),raio=Math.min(innerWidth,innerHeight)*.42;
+ if(!m.parentElement.classList.contains('claro')){if(dist<raio*.75)visto=true;if(dist>raio+b.width*.6)fora+=dt;else fora=0;if(visto&&fora>900&&k<onde.length-1){k++;visto=false;fora=0;muda();fala(['','esse bode não tava ali','','ele tá chegando perto','','acha o interruptor'][k]||'')}}
+ requestAnimationFrame(f)})(0);
+function fala(t){diz.textContent=t;diz.style.opacity=t?1:0;clearTimeout(fala.t);fala.t=setTimeout(()=>diz.style.opacity=0,4200)}fala('mexe a lanterna');
+it.onclick=()=>{const on=document.body.classList.toggle('claro');if(on){bode.className='p';bode.innerHTML='<img src="assets/site/goat-pixel.png" alt="O bode, acenando">';bode.style.cssText=`left:${cel?38:88}vw;top:auto;bottom:0;width:${cel?20:13}vmin`;fala('opa.')}else{bode.className='';bode.innerHTML='<img src="assets/site/goat-ink.png" alt="">';bode.style.cssText='';k=0;visto=false;muda();fala('')}};
+</script></body></html>

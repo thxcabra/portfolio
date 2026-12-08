@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. A frase que abre</title><base href="../">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+#t{position:fixed;inset:0;padding:3vmin 4vmin;overflow:auto;line-height:1.16;letter-spacing:-.02em;margin:0}
+#t button{font:inherit;letter-spacing:inherit;color:#00e;background:none;border:0;padding:0;margin:0;display:inline;text-align:left;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;cursor:pointer;white-space:normal}
+#t a{color:#00e;text-decoration-thickness:.06em;text-underline-offset:.1em}#t button:hover,#t a:hover{background:#ff0}
+#t img{height:1.5em;width:auto;vertical-align:-.4em;margin:0 .08em}#t img.p{image-rendering:pixelated}#t img.s{height:2.6em;vertical-align:-.9em;cursor:zoom-in}
+.n{background:#ff0;transition:background 1.4s .3s}.n.v{background:transparent}
+#z{position:fixed;right:4vmin;bottom:2vmin;font-size:16px;min-height:44px;background:#fff;border:0;text-decoration:underline;cursor:pointer;display:none}
+dialog{border:0;padding:0;background:none;max-width:96vw}dialog img{max-width:96vw;max-height:94vh;display:block}
+</style></head><body><main id="t"></main><button id="z">dobrar tudo de novo</button><dialog></dialog>
+<script type="module">
+import {projetos,contato} from '/direcoes/comum.js';
+const pj=n=>projetos.find(p=>p.nome===n),im=(s,k='')=>`<img src="${s}" alt="" class="${k}">`,tela=n=>im(pj(n).shots[0],'s'),lk=(u,t)=>`<a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`,cod=n=>lk(pj(n).link,pj(n).rotulo.toLowerCase());
+// {chave} vira um pedaço clicável; aberto, ele é trocado pelo texto da chave
+const R={
+ cabral:['Cabral',`João Cabral ${im('assets/site/me-night.jpg')}. Me chamam de Cabral desde o colégio. Virou Cabra, depois GOAT, e daí vem {bode}`],
+ bode:['o bode',`o bode ${im('assets/site/goat-ink.png')}, que eu desenhei à mão, depois em pixel ${im('assets/site/goat-pixel.png','p')} e depois não parei de {desenhar}`],
+ desenhar:['desenhar',`desenhar ${im('assets/site/law-chopper.png')} ${im('assets/site/pen-portrait.png')} ${im('assets/site/firecat.png','p')} ${im('assets/site/kakashi.png','p')}`],
+ software:['software','software: {emprego}, e o resto são coisas que eu quis que existissem, tipo {nba}, {fut}, {call} e {furia}'],
+ emprego:['de dia na MOIC Digital','de dia na MOIC Digital, onde sou Intelligence Engineer desde setembro de 2026 e Social Media Manager desde outubro de 2024 (o {moic} deles está entre os meus projetos)'],
+ moic:['site',`site ${tela('Site da MOIC')} (${cod('Site da MOIC')})`],
+ nba:['um app de NBA',`o Magnifyer ${tela('Magnifyer')}, um app de NBA feito primeiro em português, com dados de 2021-22 a 2025-26 (${cod('Magnifyer')})`],
+ fut:['um de futebol',`o PitchIQ ${tela('PitchIQ')}, que busca, compara e responde perguntas sobre jogadores europeus. A IA lê a pergunta; os números vêm dos dados (${cod('PitchIQ')})`],
+ call:['um que faz a ata por mim',`o CallSync ${tela('CallSync')}, que ouve a gravação da call e manda o resumo e as tarefas pro Notion (${cod('CallSync')})`],
+ furia:['um robô torcedor',`o Furioso ${tela('Furioso')}, um bot de Telegram que fala como torcedor da FURIA (${cod('Furioso')})`],
+ jogos:['jogos',`jogos. Estudo Unity e GameMaker, já venci um Nuzlocke ${im('assets/site/nuzlocke.png')}, recomendo {rec}, e refiz o Centro Pokémon do FireRed dentro de um GBA, que você pode ${lk('jogar','jogar agora')}`],
+ rec:['uns','Disco Elysium, Until Then, Far Cry 4 (pelo vilão foda) e Hotline Miami'],
+ esporte:['esporte e dados','esporte e dados, de preferência os dois juntos. Coleciono {camisa}, e os meus projetos preferidos são justamente os que misturam'],
+ camisa:['camisa de time','camisa de time de futebol e de basquete, além de carta de Pokémon, mangá e quadrinho'],
+ bora:['Bora conversar?',`Bora conversar? ${lk(contato.email,'joaovcabralm@hotmail.com')}, ${lk(contato.linkedin,'LinkedIn')} ou ${lk(contato.github,'GitHub')}.`],
+};
+const INI='Oi, eu sou o {cabral}. Eu faço {software}. Gosto de {jogos}. Quero trabalhar com {esporte}. {bora}';
+const t=document.getElementById('t'),z=document.getElementById('z'),monta=s=>s.replace(/\{(\w+)\}/g,(_,k)=>`<a href="#" data-k="${k}">${R[k][0]}</a>`);
+// o texto inteiro sempre cabe na tela: quanto mais você abre, menor ele fica
+function medida(){let a=15,b=Math.min(innerWidth*.2,innerHeight*.4);for(let i=0;i<14;i++){const m=(a+b)/2;t.style.fontSize=m+'px';(t.scrollHeight<=innerHeight&&t.scrollWidth<=innerWidth)?a=m:b=m}t.style.fontSize=Math.max(15,a)+'px';return Math.max(15,a)}
+let atual=0,anim=0;const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cabe(){const alvo=medida();cancelAnimationFrame(anim);if(!atual||quieto){atual=alvo;return}const de=atual,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/350),e=1-(1-k)**3;atual=de+(alvo-de)*e;t.style.fontSize=atual+'px';if(k<1)anim=requestAnimationFrame(f)})(t0)}
+function ini(){t.innerHTML=monta(INI);z.style.display='none';cabe()}
+t.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){e.preventDefault();const s=document.createElement('span');s.className='n';s.innerHTML=monta(R[b.dataset.k][1]);s.tabIndex=-1;b.replaceWith(s);s.querySelectorAll('img').forEach(i=>i.complete||(i.onload=cabe));cabe();requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('v')));s.focus({preventScroll:true});s.style.outline='0';z.style.display='block';return}
+ const i=e.target.closest('img.s');if(i){const d=document.querySelector('dialog');d.innerHTML=`<img src="${i.src}" alt="">`;d.onclick=()=>d.close();d.showModal()}});
+z.onclick=ini;addEventListener('resize',()=>{atual=0;cabe()});ini();
+</script></body></html>
