@@ -5,7 +5,7 @@
 // that peeks now and then, the door to his ARG at #/sinal, what the d20 does on a 1, a 13 or a 20, and a
 // figure in the footer's fog that comes a little closer on every visit).
 import { DATA } from '../data.js';
-import { siteAnchor, repoOf, esc, skillCheck, skillRoll, tooMany, morse, konami, KONAMI } from '../logic.js';
+import { siteAnchor, esc, skillCheck, skillRoll, tooMany, morse, konami, KONAMI } from '../logic.js';
 import { typewrite } from '../typewriter.js';
 import { mountPS1 } from './scene3d.js';
 
@@ -22,20 +22,13 @@ store.set('visits', visits);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L = (o) => (typeof o === 'string' || Array.isArray(o) ? o : o?.[lang] ?? o?.pt ?? '');
 const T = (k, vars = {}) => String(SITE.ui[lang][k] ?? SITE.ui.pt[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
-let gh = {};
 let cleanup = [];
 let pieces = {};
 
-// The game's types in the page's colours (the rest are paper).
-const TYPE_COLOR = {
-  fire: 'orange', electric: 'orange', fighting: 'orange', ground: 'orange', rock: 'orange',
-  grass: 'green', bug: 'green', water: 'green', flying: 'green', ice: 'green',
-  psychic: 'purple', dragon: 'purple', ghost: 'purple', poison: 'purple', dark: 'purple',
-};
-const techColor = (name) => TYPE_COLOR[DATA.moves.find((m) => m.name === name)?.type ?? DATA.tech[name]] ?? 'paper';
-const TILTS = [-1.5, 1, -0.5, 1.5, -1, 0.5, -1.2];
-const tilt = (i) => TILTS[i % TILTS.length];
-const MATERIALS = ['paper', 'orange', 'purple', 'green'];
+// data.js keeps the technologies in capitals for the GBA; here they read as a sentence.
+const TECH = { TYPESCRIPT: 'TypeScript', JAVASCRIPT: 'JavaScript', 'NEXT.JS': 'Next.js', FASTAPI: 'FastAPI', OPENROUTER: 'OpenRouter', GAMEMAKER: 'GameMaker', 'NOTION API': 'Notion API' };
+const tech = (list) => esc(list.map((n) => TECH[n] ?? (n.length < 5 && !['UNITY'].includes(n) ? n : n[0] + n.slice(1).toLowerCase())).join(', '));
+const MATERIALS = ['paper', 'orange', 'purple', 'green'];   // the confetti
 const ext = (url) => (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
 const steamUrl = (id) => `https://store.steampowered.com/app/${id}/`;
 
@@ -45,7 +38,6 @@ const ICONS = {
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3.2"/>',
   back: '<path d="M18 6v12l-8.5-6z" fill="currentColor"/><path d="M6.5 6v12" stroke-width="2.6"/>',
   skip: '<path d="M6 6v12l8.5-6z" fill="currentColor"/><path d="M17.5 6v12" stroke-width="2.6"/>',
-  out: '<path d="M7 17 17 7M9 7h8v8"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
@@ -95,50 +87,72 @@ function hero() {
   </section>`;
 }
 
-// ---------- projects ----------
-function repoData(g) {
-  const total = Object.values(g.languages).reduce((a, b) => a + b, 0) || 1;
-  const top3 = Object.entries(g.languages).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const rest = total - top3.reduce((a, [, b]) => a + b, 0);
-  return `<div class="repo-data">
-    <p class="langbar" aria-hidden="true">${[...top3, ...(rest > 0 ? [['', rest]] : [])].map(([, b], k) => `<i class="l${k}" style="flex:${b}"></i>`).join('')}</p>
-    <p class="tiny">${top3.filter(([, b]) => b / total >= 0.01).map(([l, b]) => `${esc(l)} ${Math.round((100 * b) / total)}%`).join(' · ')}</p>
-  </div>`;
-}
-const chips = (stack) => `<ul class="chips">${stack.map((s) => `<li class="chip c-${techColor(s)}">${esc(s)}</li>`).join('')}</ul>`;
-const shotButton = (i, k) => {
+// ---------- projects: the first two big, the others as a list ----------
+const shotButton = (i) => {
   const p = DATA.projects[i];
-  return `<button class="shot tape${k % 2 ? ' tape-o' : ''}" type="button" data-project="${i}" aria-label="${esc(T('shots', { name: p.name }))}">
-    <img src="${esc(p.shots[0])}" alt="" loading="lazy">${p.shots.length > 1 ? `<span class="shot-count tiny">+${p.shots.length - 1}</span>` : ''}
-  </button>`;
+  return `<button class="shot" type="button" data-project="${i}" aria-label="${esc(T('shots', { name: p.name }))}"><img src="${esc(p.shots[0])}" alt="" loading="lazy"></button>`;
 };
 
-// k: the place on the page; i: the place in data.js, which the links (#/projetos/3) keep using.
-function project(i, k) {
-  const p = DATA.projects[i], g = gh[repoOf(p.links.repo)];
+// A video rental: each project is a tape in the pile, and the chosen one plays on the TV. i is the place in
+// data.js, which the links (#/projetos/3) keep using.
+let playing = SITE.order[0];
+function project(i) {
+  const p = DATA.projects[i], n = p.shots.length;
   const links = [p.links.repo && [p.links.repo, T('code')], p.links.live && [p.links.live, T('live')]].filter(Boolean);
-  return `<article class="project m-${MATERIALS[k % MATERIALS.length]}" id="projeto-${i + 1}" style="--r:${tilt(k)}deg">
-    ${shotButton(i, k)}
-    <h3 class="card-title">${esc(p.name)}</h3>
-    <p class="meta tiny">${esc(L(p.kind))} · ${p.year}</p>
-    <p class="pitch">${esc(L(p.pitch))}</p>
-    <details class="more"><summary>${T('more')}</summary><p>${esc(L(p.text))}</p></details>
-    ${chips(p.stack)}
-    ${g ? repoData(g) : ''}
-    <p class="links">${links.map(([url, label]) => `<a href="${esc(url)}"${ext(url)}>${label}${icon('out')}</a>`).join('')}</p>
+  return `<article class="project" id="projeto-${i + 1}" data-shot="0"${i === playing ? '' : ' hidden'}>
+    <div class="tv">
+      <div class="tube">${shotButton(i)}<p class="osd" aria-hidden="true">${icon('play')}PLAY</p></div>
+      <div class="tv-panel"><i class="speaker" aria-hidden="true"></i>${n > 1 ? `<span class="tv-count" aria-live="polite">1/${n}</span>
+        <button type="button" class="knob" data-ch="-1" aria-label="${T('prev')}">${icon('left')}</button><button type="button" class="knob" data-ch="1" aria-label="${T('next')}">${icon('right')}</button>` : ''}</div>
+    </div>
+    <div class="project-text">
+      <h3 class="card-title">${esc(p.name)}</h3>
+      <div><p>${esc(L(p.text))}</p>
+      <p class="tiny">${p.year}. ${tech(p.stack)}.</p>
+      <p class="links">${links.map(([url, label]) => `<a href="${esc(url)}"${ext(url)}>${label}</a>`).join('')}</p></div>
+    </div>
   </article>`;
 }
+
+const tape = (i) => `<li><button type="button" class="cassette" data-tape="${i}" aria-pressed="${i === playing}" aria-controls="projeto-${i + 1}">
+  <span class="sticker"><b>${esc(DATA.projects[i].name)}</b><span>${esc(L(DATA.projects[i].pitch))}</span></span></button></li>`;
 
 const projects = () => `<section class="projects" id="projetos">
   ${heading(T('projects'), T('projects_lead'))}
   <div class="ball" data-ps1="ball" aria-hidden="true"></div>
-  <div class="project-grid">${SITE.order.map(project).join('')}</div>
+  <div class="rental">
+    <ul class="pile">${SITE.order.map(tape).join('')}</ul>
+    <div class="set">${SITE.order.map(project).join('')}</div>
+  </div>
 </section>`;
+
+// The static between one picture and the next.
+function zap(el) {
+  const tube = el.querySelector('.tube');
+  tube.classList.remove('zap');
+  void tube.offsetWidth;
+  tube.classList.add('zap');
+}
+function insertTape(i) {
+  if (!SITE.order.includes(i)) return;
+  playing = i;
+  document.querySelectorAll('.project').forEach((el) => { el.hidden = el.id !== `projeto-${i + 1}`; });
+  document.querySelectorAll('.cassette').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.tape) === i)));
+  zap(document.getElementById(`projeto-${i + 1}`));
+}
+function channel(el, step) {
+  const { shots: list } = DATA.projects[el.querySelector('[data-project]').dataset.project];
+  const k = (Number(el.dataset.shot) + step + list.length) % list.length;
+  el.dataset.shot = k;
+  el.querySelector('.shot img').src = list[k];
+  el.querySelector('.tv-count').textContent = `${k + 1}/${list.length}`;
+  zap(el);
+}
 
 // ---------- about: the story, his photos, the games and the tape deck ----------
 function games() {
-  const link = (g, inner) => `<a href="${steamUrl(g.steam)}" target="_blank" rel="noopener" aria-label="${esc(T('steam', { name: g.name }))}">${inner}${icon('out')}</a>`;
-  return `<div class="card games">
+  const link = (g, inner) => `<a href="${steamUrl(g.steam)}" target="_blank" rel="noopener" aria-label="${esc(T('steam', { name: g.name }))}">${inner}</a>`;
+  return `<div class="games">
     <h3 class="card-title">${T('recommend')}</h3>
     <ul class="recommend">${SITE.recommend.map((g) => `<li>${link(g, esc(g.name))}</li>`).join('')}</ul>
     <h3 class="card-title">${T('favorites')}</h3>
@@ -158,7 +172,7 @@ const photos = () => `<div class="polaroids" role="group" aria-label="${T('photo
 
 function deck() {
   const t = SITE.tracks[0];
-  return `<div class="card deck" data-deck>
+  return `<div class="deck" data-deck>
     <h3 class="card-title">${T('listening')}</h3>
     <div class="tape-window" aria-hidden="true"><i class="reel"></i><i class="tape-line"></i><i class="reel"></i></div>
     <p class="now" aria-live="polite"><b class="now-artist">${esc(t.artist)}</b> <span class="now-song">${esc(t.song)}</span></p>
@@ -167,7 +181,7 @@ function deck() {
       <button type="button" class="key" data-deck-act="prev" aria-label="${T('prev_song')}">${icon('back')}</button>
       <button type="button" class="key key-play" data-deck-act="play" aria-label="${T('play_song')}">${icon('play')}</button>
       <button type="button" class="key" data-deck-act="next" aria-label="${T('next_song')}">${icon('skip')}</button>
-      <a class="full tiny" href="https://music.apple.com/br/song/${t.id}" target="_blank" rel="noopener">${T('full_song')}${icon('out')}</a>
+      <a class="full tiny" href="https://music.apple.com/br/song/${t.id}" target="_blank" rel="noopener">${T('full_song')}</a>
     </p>
     <ol class="tracklist">${SITE.tracks.map((s, i) => `<li><button type="button" data-track="${i}"><b>${esc(s.artist)}</b> ${esc(s.song)}</button></li>`).join('')}</ol>
   </div>`;
@@ -195,20 +209,20 @@ function work() {
     const list = DATA.badges.filter((c) => c.via === b.name);
     return list.length && /social/i.test(L(b.role)) ? `<details class="more"><summary>${T('clients')}</summary><ul>${list.map((c) => `<li><b>${esc(c.name)}</b> <span class="tiny">${esc(L(c.period))}</span></li>`).join('')}</ul></details>` : '';
   };
-  const stub = (period, title, sub, text, i, extra = '') => `<li class="stub" style="--r:${tilt(i) / 2}deg">
-    <h3 class="card-title">${esc(title)}</h3>${sub ? `<p class="role">${esc(sub)}</p>` : ''}<p class="period tiny">${esc(period)}</p>${text ? `<p>${esc(text)}</p>` : ''}${extra}</li>`;
+  const row = (period, title, sub, text, extra = '') => `<li class="row">
+    <p class="period">${esc(period)}</p><div><h3 class="card-title">${esc(title)}</h3><p class="role">${esc(sub)}</p></div>${text || extra ? `<div>${text ? `<p>${esc(text)}</p>` : ''}${extra}</div>` : ''}</li>`;
   return `<section class="work" id="experiencia">
     ${heading(T('work'))}
-    <ol class="jobs">${jobs.map((b, i) => stub(L(b.period), b.name, L(b.role), L(b.text), i, clients(b))).join('')}</ol>
+    <ol class="jobs">${jobs.map((b) => row(L(b.period), b.name, L(b.role), L(b.text), clients(b))).join('')}</ol>
     <h3 class="sub">${T('school')}</h3>
-    <ol class="school">${DATA.education.map((e, i) => stub(L(e.period), e.name, L(e.course), '', i + 3)).join('<li class="then" aria-hidden="true"></li>')}</ol>
+    <ol class="school">${DATA.education.map((e) => row(L(e.period), e.name, L(e.course), '')).join('')}</ol>
   </section>`;
 }
 
 // ---------- skills: an RPG character sheet; a check rolls the d20 on the table ----------
 function skills() {
   const move = (name) => DATA.moves.find((m) => m.name === name);
-  return `<section class="skills screentone" id="habilidades">
+  return `<section class="skills" id="habilidades">
     ${heading(T('skills'), T('skills_lead'))}
     <div class="sheet">
       <div class="attrs">${SITE.attrs.map((a) => `<div class="attr" style="--c:var(--${a.color})">
@@ -229,29 +243,28 @@ function skills() {
         </div>
       </div>
     </div>
-    <ul class="cloud" aria-label="${T('stack')}">${SITE.stack.map((s, i) => `<li class="chip c-${techColor(s)}" style="--r:${tilt(i) * 2}deg">${esc(s)}</li>`).join('')}</ul>
+    <p class="stack">${tech(SITE.stack)}.</p>
   </section>`;
 }
 
-// ---------- João's drawings, pixel art and 3D (each opens big) ----------
-const art = () => `<section class="art field-green" id="coisas">
+// ---------- João's drawings, pixel art and 3D, loose on paper (each opens big) ----------
+const art = () => `<section class="art field-paper" id="coisas">
   ${heading(T('art'))}
-  <ul class="art-wall">${SITE.art.map((a, k) => `<li class="piece piece-${a.kind}" style="--r:${tilt(k + 1)}deg${a.bg ? `;--bg:var(--${a.bg})` : ''}">
-    <button class="frame" type="button" data-art="${k}"><img src="${esc(a.src)}" alt="${esc(L(a.alt))}" width="${a.w}" height="${a.h}" loading="lazy"${a.kind === 'ink' ? ' class="boil"' : ''}></button></li>`).join('')}</ul>
+  <ul class="art-wall">${SITE.art.map((a, k) => `<li class="piece piece-${a.kind}">
+    <button type="button" data-art="${k}"><img src="${esc(a.src)}" alt="${esc(L(a.alt))}" width="${a.w}" height="${a.h}" loading="lazy"${a.kind === 'ink' ? ' class="boil"' : ''}></button></li>`).join('')}</ul>
 </section>`;
 
 // ---------- this site: the portfolio itself, with the way to its code ----------
 function home() {
-  const i = SITE.home, p = DATA.projects[i], g = gh[repoOf(p.links.repo)];
+  const i = SITE.home, p = DATA.projects[i];
   return `<section class="home" id="este-site">
     ${heading(T('home'))}
     <article class="home-card" id="projeto-${i + 1}">
-      ${shotButton(i, 0)}
+      ${shotButton(i)}
       <div class="home-text">
         <p class="pitch">${esc(L(SITE.home_text))}</p>
-        ${chips(p.stack)}
-        ${g ? repoData(g) : ''}
-        <p class="links"><a href="${esc(p.links.repo)}" target="_blank" rel="noopener">${T('home_code')}${icon('out')}</a><a href="${PLAY_URL}">${T('play_long')}</a></p>
+        <p class="tiny">${tech(p.stack)}.</p>
+        <p class="links"><a href="${esc(p.links.repo)}" target="_blank" rel="noopener">${T('home_code')}</a><a href="${PLAY_URL}">${T('play_long')}</a></p>
       </div>
       <div class="cart" data-ps1="cartridge" aria-hidden="true"></div>
     </article>
@@ -263,7 +276,7 @@ const contact = () => `<section class="contact field-purple" id="contato">
     <h2 class="title">${esc(T('contact_title'))}</h2>
     <p class="lead">${esc(L(SITE.looking))}</p>
     <ul class="contact-links">${DATA.contact.map((c) => `<li><a class="big" href="${esc(c.url)}"${ext(c.url)}>
-      <span class="card-title">${esc(c.label)}</span><span class="tiny">${esc(c.url.replace(/^(mailto:|https?:\/\/(www\.)?)/, '').replace(/\/$/, ''))}</span>${icon('out')}</a></li>`).join('')}</ul>
+      <span class="card-title">${esc(c.label)}</span><span class="tiny">${esc(c.url.replace(/^(mailto:|https?:\/\/(www\.)?)/, '').replace(/\/$/, ''))}</span></a></li>`).join('')}</ul>
   </div>
   <div class="goat3d" data-ps1="goat" aria-hidden="true"><img src="assets/site/goat-pixel.png" alt="" width="45" height="75"></div>
 </section>`;
@@ -272,7 +285,7 @@ const footer = () => `<footer class="foot">
   <div class="fog" data-ps1="fog" aria-hidden="true"></div>
   <div class="foot-bar">
     <a class="btn btn-orange" href="${PLAY_URL}">${icon('play')}${T('play_long')}</a>
-    <a class="source" href="https://github.com/thxcabra/portfolio" target="_blank" rel="noopener">${T('source')}${icon('out')}</a>
+    <a class="source" href="https://github.com/thxcabra/portfolio" target="_blank" rel="noopener">${T('source')}</a>
     <i class="led" aria-hidden="true"></i>
   </div>
 </footer>`;
@@ -532,23 +545,12 @@ function peek() {
 function goToHash(smooth) {
   if (location.hash === '#/sinal') return overlay('weak');
   const id = siteAnchor(location.hash, DATA.projects.length);
+  const n = id?.match(/^projeto-(\d+)$/);
+  if (n) insertTape(Number(n[1]) - 1);
   const el = id && document.getElementById(id);
   if (!el) return;
   if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
   el.scrollIntoView({ behavior: smooth && !reduced() ? 'smooth' : 'auto', block: 'start' });
-}
-
-// The project pieces lean towards a fine pointer.
-function tiltCards() {
-  if (reduced() || !matchMedia('(pointer: fine)').matches) return;
-  document.querySelectorAll('.project').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 6}deg`);
-      el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 6}deg`);
-    });
-    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
-  });
 }
 
 function render() {
@@ -560,7 +562,6 @@ function render() {
   document.body.innerHTML = boilDefs() + hud() + `<main>${hero()}${projects()}${about()}${work()}${skills()}${art()}${home()}${contact()}</main>` + footer() + viewer();
   grain();
   navLive();
-  tiltCards();
   blinkMorse();
   deckShow();
   pieces = {};
@@ -607,8 +608,16 @@ addEventListener('click', (e) => {
   if (act) return deckAct(act.dataset.deckAct);
   const track = t.closest('[data-track]');
   if (track) return deckPlay(Number(track.dataset.track));
+  const cassette = t.closest('[data-tape]');
+  if (cassette) {
+    insertTape(Number(cassette.dataset.tape));
+    if (matchMedia('(max-width: 899px)').matches) document.querySelector('.set').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+    return;
+  }
+  const knob = t.closest('[data-ch]');
+  if (knob) return channel(knob.closest('.project'), Number(knob.dataset.ch));
   const shot = t.closest('[data-project]');
-  if (shot) return openShots(DATA.projects[Number(shot.dataset.project)], 0);
+  if (shot) return openShots(DATA.projects[Number(shot.dataset.project)], Number(shot.closest('.project')?.dataset.shot ?? 0));
   const piece = t.closest('[data-art]');
   if (piece) return openShots({ name: T('art'), shots: SITE.art.map((a) => a.src), alts: SITE.art.map((a) => L(a.alt)) }, Number(piece.dataset.art));
   const d = document.querySelector('.viewer');
@@ -632,7 +641,6 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('hashchange', () => goToHash(true));
 
-gh = await fetch('assets/site/github.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 render();
 goToHash(false);
 peek();

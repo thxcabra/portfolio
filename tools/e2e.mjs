@@ -528,6 +528,13 @@ assert.equal(await ev(`document.querySelector('#projetos h2').textContent`), 'Pr
 assert.equal(await ev(`localStorage.getItem('lang')`), '"en"', 'o idioma da landing page fica salvo (o mesmo do GBA)');
 await click('.hud .lang', 600);
 assert.equal(await ev(`document.querySelector('#projetos h2').textContent`), 'Projetos');
+await ev(`document.querySelector('.rental').scrollIntoView({ block: 'start', behavior: 'instant' })`);
+await sleep(300);
+await click('.cassette[data-tape="2"]', 300);
+assert.deepEqual(await ev(`[...document.querySelectorAll('.project:not([hidden])')].map((p) => p.id)`), ['projeto-3'], 'a fita do PitchIQ não tocou na TV');
+await click('#projeto-3 [data-ch="1"]', 300);
+assert.match(await ev(`document.querySelector('#projeto-3 .shot img').getAttribute('src')`), /profile/, 'o botão da TV não trocou a imagem');
+await click('.cassette[data-tape="0"]', 300);
 await ev(`document.querySelector('#projeto-1 .shot').scrollIntoView({ block: 'center', behavior: 'instant' })`);
 await sleep(400);
 await click('#projeto-1 .shot', 400);
