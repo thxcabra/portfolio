@@ -42,24 +42,24 @@ export const DATA = {
       shots: ['assets/projects/magnifyer/home.png', 'assets/projects/magnifyer/drafts.png'],
     },
     {
-      name: 'REPLAI', dex: 279, pokemon: 'PELIPPER', types: ['water', 'flying'], year: 2026,
-      kind: { pt: 'EXTENSÃO', en: 'EXTENSION' },
-      pitch: { pt: 'Acha posts que valem resposta e escreve o rascunho.', en: 'Finds posts worth replying to and drafts the reply.' },
+      name: 'PORTFOLIO', dex: 6, pokemon: 'CHARIZARD', types: ['fire', 'flying'], year: 2026,
+      kind: { pt: 'PORTFÓLIO', en: 'PORTFOLIO' },
+      pitch: { pt: 'Um Centro Pokémon do FireRed jogável no navegador.', en: 'A playable FireRed Pokémon Center in the browser.' },
       text: {
-        pt: 'O time de social media da MOIC Digital perdia muito tempo rolando feeds. A Replai filtra e ranqueia posts do X e do LinkedIn e sugere respostas na voz da marca. Quem posta é sempre o analista.',
-        en: "The MOIC Digital social media team spent most of its time scrolling feeds. Replai filters and ranks X and LinkedIn posts, then drafts replies in the brand's voice. The analyst always does the posting.",
+        pt: 'Este site: o Centro Pokémon do FireRed dentro de um GBA no navegador. Ande, converse ou aperte START. Os números vêm da decompilação do jogo, e o site não usa framework.',
+        en: 'This site: the FireRed Pokémon Center inside a GBA in the browser. Walk around, talk or press START. The numbers come from the game\'s decompilation, and there is no framework.',
       },
-      stack: ['TYPESCRIPT', 'CHROME MV3', 'SUPABASE', 'ANTHROPIC'],
-      links: { repo: 'https://github.com/thxcabra/replai' },
-      shots: ['assets/projects/replai/side-panel.png', 'assets/projects/replai/settings.png'],
+      stack: ['JAVASCRIPT', 'HTML', 'CSS', 'PYTHON'],
+      links: { repo: 'https://github.com/thxcabra/portfolio', live: 'https://thxcabra.github.io/portfolio/' },
+      shots: ['assets/og.png'],
     },
     {
       name: 'PITCHIQ', dex: 65, pokemon: 'ALAKAZAM', types: ['psychic'], year: 2026,
       kind: { pt: 'APP DE IA', en: 'AI APP' },
       pitch: { pt: 'Futebol europeu para buscar, comparar ou perguntar.', en: 'European football stats to search, compare or ask.' },
       text: {
-        pt: 'Dados de futebol chegam como tabelas cruas. O PitchIQ busca, perfila e compara jogadores da temporada 2025-26, ou responde perguntas no chat. A IA lê a pergunta; os números vêm dos dados. Foi o protótipo do Media Solver, produto da Soccer Solver em que trabalho hoje.',
-        en: 'Football data arrives as raw tables. PitchIQ searches, profiles and compares 2025-26 players, or answers questions in a chat. The model reads the question; every number comes from the data. It was the prototype for Media Solver, the Soccer Solver product I work on today.',
+        pt: 'Dados de futebol chegam como tabelas cruas. O PitchIQ busca, perfila e compara jogadores da temporada 2025-26, ou responde perguntas no chat. A IA lê a pergunta; os números vêm dos dados.',
+        en: 'Football data arrives as raw tables. PitchIQ searches, profiles and compares 2025-26 players, or answers questions in a chat. The model reads the question; every number comes from the data.',
       },
       stack: ['PYTHON', 'FASTAPI', 'REACT', 'GEMINI'],
       links: { repo: 'https://github.com/thxcabra/PitchIQ' },
@@ -100,18 +100,6 @@ export const DATA = {
       stack: ['ASTRO', 'HTML', 'CLOUDFLARE', 'CRM'],
       links: { live: 'https://www.moicdigital.com' },
       shots: ['assets/projects/moic/home.jpg', 'assets/projects/moic/home-2.jpg'],
-    },
-    {
-      name: 'PORTFOLIO', dex: 6, pokemon: 'CHARIZARD', types: ['fire', 'flying'], year: 2026,
-      kind: { pt: 'PORTFÓLIO', en: 'PORTFOLIO' },
-      pitch: { pt: 'Um Centro Pokémon do FireRed jogável no navegador.', en: 'A playable FireRed Pokémon Center in the browser.' },
-      text: {
-        pt: 'Este site: o Centro Pokémon do FireRed dentro de um GBA no navegador. Ande, converse ou aperte START. Os números vêm da decompilação do jogo, e o site não usa framework.',
-        en: 'This site: the FireRed Pokémon Center inside a GBA in the browser. Walk around, talk or press START. The numbers come from the game\'s decompilation, and there is no framework.',
-      },
-      stack: ['JAVASCRIPT', 'HTML', 'CSS', 'PYTHON'],
-      links: { repo: 'https://github.com/thxcabra/portfolio', live: 'https://thxcabra.github.io/portfolio/' },
-      shots: ['assets/og.png'],
     },
   ],
 
@@ -200,8 +188,8 @@ export const DATA = {
     // Ordem dos projetos na página (índices de `projects`): os de que ele mais se orgulha primeiro. O
     // portfólio (home) fica de fora: ele tem a seção "Este site" no fim. O link #/projetos/N continua sendo
     // a posição em `projects`.
-    order: [0, 2, 5, 1, 4, 3],
-    home: 6,
+    order: [0, 2, 5, 4, 3],
+    home: 1,
     home_text: {
       pt: 'O jogo e esta página saem do mesmo código. No GBA, o Centro Pokémon do FireRed foi refeito com os números da decompilação do jogo, e a música é sintetizada dos dados dele. O resto do processo está no GitHub.',
       en: "The game and this page come from the same code. In the GBA, FireRed's Pokémon Center is rebuilt with numbers from the game's decompilation, and the music is synthesized from its data. The rest of the process is on GitHub.",
