@@ -14,7 +14,7 @@ export const DATA = {
     id: '04201',
     since: 2022,   // TEMPO conta daqui (início em Ciência da Computação na UFSC)
     partner: 25,
-    role: { pt: 'Engenheiro de Software · Esporte e Dados · IA', en: 'Software Engineer · Sports & Data · AI' },
+    role: { pt: 'Engenheiro de Software · Esporte e Dados · Game Dev', en: 'Software Engineer · Sports & Data · Game Dev' },
     location: 'Palhoça, SC',
     languages: { pt: 'Português (nativo) · Inglês (fluente)', en: 'Portuguese (native) · English (fluent)' },
     about: {
