@@ -495,7 +495,7 @@ assert.equal(await ev(`document.querySelectorAll('main img[src*="assets/mon/"], 
 assert.equal(await ev(`document.querySelectorAll('#coisas .piece').length`), 8, 'as oito artes do João');
 assert.equal(await ev(`document.querySelectorAll('#sobre .polaroid').length`), 3, 'as três fotos do João');
 assert.equal(await ev(`document.querySelectorAll('nav a[data-sec]').length`), 5, 'o menu sem Coisas que eu faço');
-assert.ok(await ev(`document.querySelector('.hero .goat').complete && document.querySelector('.hero .goat').naturalWidth > 0`), 'o bode da abertura não carregou');
+assert.ok(await has('.hero .goat[data-ready]'), 'o bode da abertura não carregou');
 assert.equal(await ev(`document.querySelector('.hud .start').getAttribute('href')`), 'jogar', 'o Jogar leva ao GBA');
 assert.equal(await ev(`document.querySelectorAll('#experiencia .jobs > li').length`), 2, 'só os dois cards da MOIC');
 assert.equal(await ev(`document.querySelectorAll('#experiencia .jobs details li').length`), 4, 'os quatro clientes dentro do card de social media');
@@ -528,13 +528,7 @@ assert.equal(await ev(`document.querySelector('#projetos h2').textContent`), 'Pr
 assert.equal(await ev(`localStorage.getItem('lang')`), '"en"', 'o idioma da landing page fica salvo (o mesmo do GBA)');
 await click('.hud .lang', 600);
 assert.equal(await ev(`document.querySelector('#projetos h2').textContent`), 'Projetos');
-await ev(`document.querySelector('.rental').scrollIntoView({ block: 'start', behavior: 'instant' })`);
-await sleep(300);
-await click('.cassette[data-tape="2"]', 300);
-assert.deepEqual(await ev(`[...document.querySelectorAll('.project:not([hidden])')].map((p) => p.id)`), ['projeto-3'], 'a fita do PitchIQ não tocou na TV');
-await click('#projeto-3 [data-ch="1"]', 300);
-assert.match(await ev(`document.querySelector('#projeto-3 .shot img').getAttribute('src')`), /profile/, 'o botão da TV não trocou a imagem');
-await click('.cassette[data-tape="0"]', 300);
+assert.ok(await ev(`[...document.querySelectorAll('[data-trace]')].every((e) => e.querySelector('.trace path').getTotalLength() > 0)`), 'o traço não atravessa todas as partes');
 await ev(`document.querySelector('#projeto-1 .shot').scrollIntoView({ block: 'center', behavior: 'instant' })`);
 await sleep(400);
 await click('#projeto-1 .shot', 400);
@@ -576,7 +570,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, devi
 await send('Page.navigate', { url: `${BASE}?small=1` });
 await sleep(2500);
 assert.ok(await ev('document.documentElement.scrollWidth <= innerWidth'), 'rolagem horizontal no celular');
-assert.equal(await ev(`getComputedStyle(document.querySelector('.hero .goat')).animationName`), 'none', 'com movimento reduzido nada se move');
+assert.equal(await ev(`document.querySelector('.trace path').style.strokeDashoffset`), '', 'com movimento reduzido nada se move');
 await click('.menu-btn', 300);
 assert.ok(await ev(`getComputedStyle(document.querySelector('#nav-links')).display !== 'none'`), 'o menu do celular não abriu');
 await send('Emulation.clearDeviceMetricsOverride');

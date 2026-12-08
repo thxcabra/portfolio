@@ -1,13 +1,13 @@
-// The landing page (lp.html): the complete portfolio on one vertical page made from data.js, in the GBA's
-// two languages. A cartoon world on an old tape, with an RPG's bits and PS1 low poly pieces (scene3d.js):
-// the skills as a character sheet whose checks roll a real d20, a tape deck playing the songs he listens
-// to, his photos and drawings, and secrets for whoever digs (the Konami code, Morse in the footer LED, a goat
-// that peeks now and then, the door to his ARG at #/sinal, what the d20 does on a 1, a 13 or a 20, and a
-// figure in the footer's fog that comes a little closer on every visit).
+// The landing page: the complete portfolio on one page made from data.js, in the GBA's two languages. One stroke
+// leaves the goat and crosses everything (trace.js); each project is a place of its own. Secrets for whoever digs:
+// the Konami code, Morse in the footer LED, a goat that peeks now and then, the door to his ARG at #/sinal, what
+// the d20 does on a 1, a 13 or a 20, and a figure in the footer's fog that comes closer on every visit.
 import { DATA } from '../data.js';
 import { siteAnchor, esc, skillCheck, skillRoll, tooMany, morse, konami, KONAMI } from '../logic.js';
 import { typewrite } from '../typewriter.js';
 import { mountPS1 } from './scene3d.js';
+import { mountGoat } from './goat.js';
+import { mountTraces } from './trace.js';
 
 export const PLAY_URL = 'jogar';   // the GBA (jogar.html; GitHub Pages serves it without the .html)
 const SITE = DATA.site;
@@ -62,92 +62,47 @@ const hud = () => `<a class="skip" href="#projetos">${T('skip')}</a>
     </nav>
     <div class="hud-end">
       <button class="lang" type="button" role="switch" aria-checked="${lang === 'en'}" aria-label="${T('lang_name')}"><span>PT</span><span>EN</span></button>
-      <a class="start" href="${PLAY_URL}">${icon('play')}<span>${T('play')}</span></a>
+      <a class="start" href="${PLAY_URL}"><span>${T('play')}</span></a>
     </div>
   </header>`;
 
 function hero() {
   const t = DATA.trainer;
-  return `<section class="hero field-purple" id="topo">
-    <div class="hero-text">
-      <h1><span class="hello">${esc(T('hello'))}</span> <span class="name">${esc(t.name)}.</span></h1>
-      <p class="call">${esc(T('call'))}</p>
-      <p class="role">${esc(L(t.role))}</p>
-      <p class="ctas">
-        <span class="tip-wrap"><a class="btn btn-orange" href="${PLAY_URL}" aria-describedby="play-tip">${icon('play')}${T('play_long')}</a><span class="tip" id="play-tip" role="tooltip">${esc(T('play_note'))}</span></span>
-        <a class="btn btn-paper" href="#contato">${T('talk')}</a>
-      </p>
-    </div>
-    <div class="stage">
-      <i class="cel" aria-hidden="true"></i>
-      <img class="goat boil" src="assets/site/goat-ink.png" alt="${esc(T('goat'))}" width="376" height="551">
-      <div class="vhs" data-ps1="vhs" aria-hidden="true"></div>
-      <a class="gba-shot tape" href="${PLAY_URL}"><img src="assets/og.png" alt="${esc(T('play_long'))}" width="1200" height="630"><span aria-hidden="true">${icon('play')}${esc(T('play'))}</span></a>
-    </div>
+  return `<section class="hero" id="topo" data-trace="start">
+    <h1 aria-label="João Cabral">Cabral</h1>
+    <canvas class="goat" role="img" aria-label="${esc(T('goat'))}"></canvas>
+    <p class="who">${esc(T('hello'))} João Cabral.<br>${esc(L(t.role))}.</p>
+    <p class="go"><a class="btn" href="${PLAY_URL}">${T('play_long')}</a><a href="#contato">${T('talk')}</a></p>
   </section>`;
 }
 
-// ---------- projects: the first two big, the others as a list ----------
-const shotButton = (i) => {
+// ---------- projects: each one is a place ----------
+const shot = (i, k = 0) => {
   const p = DATA.projects[i];
-  return `<button class="shot" type="button" data-project="${i}" aria-label="${esc(T('shots', { name: p.name }))}"><img src="${esc(p.shots[0])}" alt="" loading="lazy"></button>`;
+  return `<button class="shot" type="button" data-project="${i}" data-k="${k}" aria-label="${esc(T('shots', { name: p.name }))}"><img src="${esc(p.shots[k])}" alt="" width="1440" height="900" loading="lazy"></button>`;
 };
-
-// A video rental: each project is a tape in the pile, and the chosen one plays on the TV. i is the place in
-// data.js, which the links (#/projetos/3) keep using.
-let playing = SITE.order[0];
+// Half a court and half a pitch at each end, in feet and metres; the middle is the stroke's (trace.js).
+const COURT = '<svg class="lines" viewBox="0 0 94 50" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 17H19V33H0M0 3H14A23.75 23.75 0 0 1 14 47H0M94 17H75V33H94M94 3H80A23.75 23.75 0 0 0 80 47H94M25 25A6 6 0 1 1 13 25A6 6 0 1 1 25 25M81 25A6 6 0 1 1 69 25A6 6 0 1 1 81 25"/></svg>';
+const PITCH = '<svg class="lines" viewBox="0 0 105 68" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M1 1H104V67H1ZM1 13.84H16.5V54.16H1M104 13.84H88.5V54.16H104M1 24.84H5.5V43.16H1M104 24.84H99.5V43.16H104M16.5 26.7A9.15 9.15 0 0 1 16.5 41.3M88.5 26.7A9.15 9.15 0 0 0 88.5 41.3"/></svg>';
+// The place of each project, by its position in data.js: [class, stroke, what is in it].
+const PLACES = {
+  0: ['court', 'court', (i) => `${COURT}<div class="ball" data-ps1="ball" aria-hidden="true"></div>${shot(i)}`],
+  2: ['pitch', 'pitch', (i) => `${PITCH}<div class="team">${DATA.projects[i].shots.map((_, k) => shot(i, k)).join('')}</div>`],
+  5: ['agency', 'line', (i) => shot(i)],
+  4: ['call', 'wave', (i) => `<div class="wave" aria-hidden="true"></div>${shot(i, 2)}`],
+  3: ['chat', 'bubble', () => '<blockquote lang="pt-BR">Salve, Visitante! Eu sou o FURIOSO, o bot mais apaixonado pela FURIA Esports.</blockquote>'],
+};
 function project(i) {
-  const p = DATA.projects[i], n = p.shots.length;
+  const p = DATA.projects[i], [cls, trace, inside] = PLACES[i];
   const links = [p.links.repo && [p.links.repo, T('code')], p.links.live && [p.links.live, T('live')]].filter(Boolean);
-  return `<article class="project" id="projeto-${i + 1}" data-shot="0"${i === playing ? '' : ' hidden'}>
-    <div class="tv">
-      <div class="tube">${shotButton(i)}<p class="osd" aria-hidden="true">${icon('play')}PLAY</p></div>
-      <div class="tv-panel"><i class="speaker" aria-hidden="true"></i>${n > 1 ? `<span class="tv-count" aria-live="polite">1/${n}</span>
-        <button type="button" class="knob" data-ch="-1" aria-label="${T('prev')}">${icon('left')}</button><button type="button" class="knob" data-ch="1" aria-label="${T('next')}">${icon('right')}</button>` : ''}</div>
-    </div>
-    <div class="project-text">
-      <h3 class="card-title">${esc(p.name)}</h3>
-      <div><p>${esc(L(p.text))}</p>
-      <p class="tiny">${p.year}. ${tech(p.stack)}.</p>
-      <p class="links">${links.map(([url, label]) => `<a href="${esc(url)}"${ext(url)}>${label}</a>`).join('')}</p></div>
-    </div>
+  return `<article class="project ${cls}" id="projeto-${i + 1}" data-trace="${trace}">
+    <h3 class="title">${esc(p.name)}</h3>
+    ${inside(i)}
+    <div class="txt"><p>${esc(L(p.text))}</p><p class="tiny">${tech(p.stack)}. ${p.year}.</p>
+      <p class="links">${links.map(([url, label]) => `<a href="${esc(url)}"${ext(url)}>${label}</a>`).join('')}${cls === 'chat' ? `<button type="button" data-project="${i}" data-k="0">${T('shots', { name: 'Furioso' })}</button>` : ''}</p></div>
   </article>`;
 }
-
-const tape = (i) => `<li><button type="button" class="cassette" data-tape="${i}" aria-pressed="${i === playing}" aria-controls="projeto-${i + 1}">
-  <span class="sticker"><b>${esc(DATA.projects[i].name)}</b><span>${esc(L(DATA.projects[i].pitch))}</span></span></button></li>`;
-
-const projects = () => `<section class="projects" id="projetos">
-  ${heading(T('projects'), T('projects_lead'))}
-  <div class="ball" data-ps1="ball" aria-hidden="true"></div>
-  <div class="rental">
-    <ul class="pile">${SITE.order.map(tape).join('')}</ul>
-    <div class="set">${SITE.order.map(project).join('')}</div>
-  </div>
-</section>`;
-
-// The static between one picture and the next.
-function zap(el) {
-  const tube = el.querySelector('.tube');
-  tube.classList.remove('zap');
-  void tube.offsetWidth;
-  tube.classList.add('zap');
-}
-function insertTape(i) {
-  if (!SITE.order.includes(i)) return;
-  playing = i;
-  document.querySelectorAll('.project').forEach((el) => { el.hidden = el.id !== `projeto-${i + 1}`; });
-  document.querySelectorAll('.cassette').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.tape) === i)));
-  zap(document.getElementById(`projeto-${i + 1}`));
-}
-function channel(el, step) {
-  const { shots: list } = DATA.projects[el.querySelector('[data-project]').dataset.project];
-  const k = (Number(el.dataset.shot) + step + list.length) % list.length;
-  el.dataset.shot = k;
-  el.querySelector('.shot img').src = list[k];
-  el.querySelector('.tv-count').textContent = `${k + 1}/${list.length}`;
-  zap(el);
-}
+const projects = () => `<section class="projects" id="projetos"><h2 class="hide">${T('projects')}</h2>${SITE.order.map(project).join('')}</section>`;
 
 // ---------- about: the story, his photos, the games and the tape deck ----------
 function games() {
@@ -160,12 +115,12 @@ function games() {
   </div>`;
 }
 
-const nuzlocke = (n = SITE.nuzlocke) => `<figure class="nuzlocke tape tape-o">
+const nuzlocke = (n = SITE.nuzlocke) => `<figure class="nuzlocke">
   <img src="${n.src}" alt="${esc(L(n.alt))}" width="${n.w}" height="${n.h}" loading="lazy"><figcaption class="tiny">${esc(T('nuzlocke'))}</figcaption>
 </figure>`;
 
 const photos = () => `<div class="polaroids" role="group" aria-label="${T('photos')}">${SITE.photos.map((f, k) => `
-  <figure class="polaroid tape${k % 2 ? ' tape-o' : ''}" style="--r:${[-5, 4, -2][k % 3]}deg">
+  <figure class="polaroid" style="--r:${[-3, 2, -1.5][k % 3]}deg">
     <img src="${f.src}" alt="${esc(L(f.alt))}" width="${f.w}" height="${f.h}" loading="lazy">${f.label ? `<figcaption class="tiny">${esc(f.label)}</figcaption>` : ''}
   </figure>`).join('')}
 </div>`;
@@ -189,15 +144,15 @@ function deck() {
 
 function about() {
   const t = DATA.trainer;
-  return `<section class="about field-orange screentone" id="sobre">
+  return `<section class="about" id="sobre" data-trace="photos">
     ${heading(T('about'))}
     <div class="about-grid">
       <div class="about-text">${L(SITE.about).map((p) => `<p>${esc(p)}</p>`).join('')}
-        <ul class="facts tiny"><li>${esc(t.location)}</li><li>${esc(L(t.languages))}</li><li>${esc(T('since', { year: t.since }))}</li></ul>
-        ${games()}
-        ${nuzlocke()}
-      </div>
-      <div class="about-side">${photos()}${deck()}</div>
+        <ul class="facts"><li>${esc(t.location)}</li><li>${esc(L(t.languages))}</li><li>${esc(T('since', { year: t.since }))}</li></ul></div>
+      ${photos()}
+      ${games()}
+      ${deck()}
+      ${nuzlocke()}
     </div>
   </section>`;
 }
@@ -211,7 +166,7 @@ function work() {
   };
   const row = (period, title, sub, text, extra = '') => `<li class="row">
     <p class="period">${esc(period)}</p><div><h3 class="card-title">${esc(title)}</h3><p class="role">${esc(sub)}</p></div>${text || extra ? `<div>${text ? `<p>${esc(text)}</p>` : ''}${extra}</div>` : ''}</li>`;
-  return `<section class="work" id="experiencia">
+  return `<section class="work" id="experiencia" data-trace="line">
     ${heading(T('work'))}
     <ol class="jobs">${jobs.map((b) => row(L(b.period), b.name, L(b.role), L(b.text), clients(b))).join('')}</ol>
     <h3 class="sub">${T('school')}</h3>
@@ -222,7 +177,7 @@ function work() {
 // ---------- skills: an RPG character sheet; a check rolls the d20 on the table ----------
 function skills() {
   const move = (name) => DATA.moves.find((m) => m.name === name);
-  return `<section class="skills" id="habilidades">
+  return `<section class="skills" id="habilidades" data-trace="dice">
     ${heading(T('skills'), T('skills_lead'))}
     <div class="sheet">
       <div class="attrs">${SITE.attrs.map((a) => `<div class="attr" style="--c:var(--${a.color})">
@@ -248,7 +203,7 @@ function skills() {
 }
 
 // ---------- João's drawings, pixel art and 3D, loose on paper (each opens big) ----------
-const art = () => `<section class="art field-paper" id="coisas">
+const art = () => `<section class="art" id="coisas" data-trace="line">
   ${heading(T('art'))}
   <ul class="art-wall">${SITE.art.map((a, k) => `<li class="piece piece-${a.kind}">
     <button type="button" data-art="${k}"><img src="${esc(a.src)}" alt="${esc(L(a.alt))}" width="${a.w}" height="${a.h}" loading="lazy"${a.kind === 'ink' ? ' class="boil"' : ''}></button></li>`).join('')}</ul>
@@ -257,26 +212,22 @@ const art = () => `<section class="art field-paper" id="coisas">
 // ---------- this site: the portfolio itself, with the way to its code ----------
 function home() {
   const i = SITE.home, p = DATA.projects[i];
-  return `<section class="home" id="este-site">
+  return `<section class="home" id="este-site" data-trace="cable">
     ${heading(T('home'))}
-    <article class="home-card" id="projeto-${i + 1}">
-      ${shotButton(i)}
-      <div class="home-text">
-        <p class="pitch">${esc(L(SITE.home_text))}</p>
-        <p class="tiny">${tech(p.stack)}.</p>
-        <p class="links"><a href="${esc(p.links.repo)}" target="_blank" rel="noopener">${T('home_code')}</a><a href="${PLAY_URL}">${T('play_long')}</a></p>
-      </div>
-      <div class="cart" data-ps1="cartridge" aria-hidden="true"></div>
+    <article id="projeto-${i + 1}">
+      <a class="console" href="${PLAY_URL}" aria-label="${esc(T('play_long'))}"><img src="${esc(p.shots[0])}" alt="" width="1200" height="630" loading="lazy"></a>
+      <div class="txt"><p>${esc(L(SITE.home_text))}</p><p class="tiny">${tech(p.stack)}.</p>
+        <p class="links"><a href="${PLAY_URL}">${T('play_long')}</a><a href="${esc(p.links.repo)}" target="_blank" rel="noopener">${T('home_code')}</a></p></div>
     </article>
   </section>`;
 }
 
-const contact = () => `<section class="contact field-purple" id="contato">
+const contact = () => `<section class="contact" id="contato" data-trace="ground">
   <div class="contact-text">
     <h2 class="title">${esc(T('contact_title'))}</h2>
     <p class="lead">${esc(L(SITE.looking))}</p>
     <ul class="contact-links">${DATA.contact.map((c) => `<li><a class="big" href="${esc(c.url)}"${ext(c.url)}>
-      <span class="card-title">${esc(c.label)}</span><span class="tiny">${esc(c.url.replace(/^(mailto:|https?:\/\/(www\.)?)/, '').replace(/\/$/, ''))}</span></a></li>`).join('')}</ul>
+      <span class="label">${esc(c.label)}</span><span class="url">${esc(c.url.replace(/^(mailto:|https?:\/\/(www\.)?)/, '').replace(/\/$/, ''))}</span></a></li>`).join('')}</ul>
   </div>
   <div class="goat3d" data-ps1="goat" aria-hidden="true"><img src="assets/site/goat-pixel.png" alt="" width="45" height="75"></div>
 </section>`;
@@ -284,7 +235,7 @@ const contact = () => `<section class="contact field-purple" id="contato">
 const footer = () => `<footer class="foot">
   <div class="fog" data-ps1="fog" aria-hidden="true"></div>
   <div class="foot-bar">
-    <a class="btn btn-orange" href="${PLAY_URL}">${icon('play')}${T('play_long')}</a>
+    <a class="btn" href="${PLAY_URL}">${T('play_long')}</a>
     <a class="source" href="https://github.com/thxcabra/portfolio" target="_blank" rel="noopener">${T('source')}</a>
     <i class="led" aria-hidden="true"></i>
   </div>
@@ -444,7 +395,7 @@ function eat() {
   }, 5000);
 }
 
-// ---------- the film over everything: a grain texture made once, moved in steps by the CSS ----------
+// ---------- the static of the weak signal, made once ----------
 function grain() {
   const c = document.createElement('canvas');
   c.width = c.height = 160;
@@ -454,11 +405,7 @@ function grain() {
     img.data.set([v, v, v, 34], i);
   }
   g.putImageData(img, 0, 0);
-  document.documentElement.style.setProperty('--grain', `url(${c.toDataURL()})`);   // the weak signal's static uses it too
-  const el = document.createElement('div');
-  el.className = 'film';
-  el.setAttribute('aria-hidden', 'true');
-  document.body.append(el);
+  document.documentElement.style.setProperty('--grain', `url(${c.toDataURL()})`);
 }
 
 // ---------- the current section in the menu ----------
@@ -545,8 +492,6 @@ function peek() {
 function goToHash(smooth) {
   if (location.hash === '#/sinal') return overlay('weak');
   const id = siteAnchor(location.hash, DATA.projects.length);
-  const n = id?.match(/^projeto-(\d+)$/);
-  if (n) insertTape(Number(n[1]) - 1);
   const el = id && document.getElementById(id);
   if (!el) return;
   if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
@@ -564,6 +509,7 @@ function render() {
   navLive();
   blinkMorse();
   deckShow();
+  cleanup.push(mountGoat(document.querySelector('.goat'), reduced()), mountTraces(reduced()));
   pieces = {};
   document.querySelectorAll('[data-ps1]').forEach((el) => {
     const kind = el.dataset.ps1;
@@ -608,16 +554,8 @@ addEventListener('click', (e) => {
   if (act) return deckAct(act.dataset.deckAct);
   const track = t.closest('[data-track]');
   if (track) return deckPlay(Number(track.dataset.track));
-  const cassette = t.closest('[data-tape]');
-  if (cassette) {
-    insertTape(Number(cassette.dataset.tape));
-    if (matchMedia('(max-width: 899px)').matches) document.querySelector('.set').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-    return;
-  }
-  const knob = t.closest('[data-ch]');
-  if (knob) return channel(knob.closest('.project'), Number(knob.dataset.ch));
-  const shot = t.closest('[data-project]');
-  if (shot) return openShots(DATA.projects[Number(shot.dataset.project)], Number(shot.closest('.project')?.dataset.shot ?? 0));
+  const pic = t.closest('[data-project]');
+  if (pic) return openShots(DATA.projects[Number(pic.dataset.project)], Number(pic.dataset.k));
   const piece = t.closest('[data-art]');
   if (piece) return openShots({ name: T('art'), shots: SITE.art.map((a) => a.src), alts: SITE.art.map((a) => L(a.alt)) }, Number(piece.dataset.art));
   const d = document.querySelector('.viewer');
