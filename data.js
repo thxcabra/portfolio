@@ -14,12 +14,12 @@ export const DATA = {
     id: '04201',
     since: 2022,   // TEMPO conta daqui (início em Ciência da Computação na UFSC)
     partner: 25,
-    role: { pt: 'Engenheiro de Software · IA e Automação de Dados · Game Dev', en: 'Software Engineer · AI & Data Automation · Game Dev' },
+    role: { pt: 'Engenheiro de Software · Esporte e Dados · IA', en: 'Software Engineer · Sports & Data · AI' },
     location: 'Palhoça, SC',
     languages: { pt: 'Português (nativo) · Inglês (fluente)', en: 'Portuguese (native) · English (fluent)' },
     about: {
-      pt: 'Sou engenheiro de software e game dev independente e adoro construir produtos digitais do zero. Vou além do “só funcionar”: quero algo estável, bonito e nas mãos das pessoas, para usar ou jogar. Meu trabalho fica entre código, design, sentimento e significado: engenharia de software, desenvolvimento de jogos, IA e automação de dados e estratégia de produto. Gosto de fazer coisas que funcionam bem e são divertidas de usar, seja um jogo, um pipeline de dados, um site ou um chatbot. Sempre aberto a conversar com times e pessoas fazendo coisas interessantes.',
-      en: 'I am a software engineer and independent game dev who loves to build digital products from scratch. Always looking beyond the basics and the “just work” mantra, I aim to build something stable, make it look good and get it in front of people to use or play. My work sits at the intersection of code, design, feelings and meaning: software engineering, game development, AI & data automation and product strategy. I like building things that work well and are fun to use, whether that is a new game, a data pipeline, a website or a chatbot. Always open to talking with teams and people who are making interesting things.',
+      pt: 'Sou engenheiro de software e curto demais projeto que junta esporte e dados: fiz um app de NBA e um de futebol europeu, e os dois estão nos projetos. No trabalho, crio automações e produtos com IA, do problema até a produção. Jogos eu estudo e curto muito. Por isso meu portfólio é um Centro Pokémon. Se você faz alguma coisa nessas áreas, me chama pra conversar.',
+      en: "I am a software engineer and I really like projects that mix sports and data: I made an NBA app and a European football one, and both are in the projects. At work I build automations and products with AI, from the problem to production. I also study and love games. That is why my portfolio is a Pokémon Center. If you make something in these areas, let's talk.",
     },
   },
 
@@ -169,7 +169,7 @@ export const DATA = {
     { name: 'LLMS', type: 'dragon', power: 90, years: 2, text: { pt: 'IA aplicada: agentes, chatbots e automações com modelos de linguagem.', en: 'Applied AI: agents, chatbots and automations with language models.' } },
     { name: 'GCP', type: 'steel', power: 75, years: 2, text: { pt: 'Dados e infraestrutura no Google Cloud, com BigQuery.', en: 'Data and infrastructure on Google Cloud, with BigQuery.' } },
     { name: 'DADOS', type: 'rock', power: 80, years: 2, text: { pt: 'Pipelines de dados: coleta, limpeza e análise.', en: 'Data pipelines: collecting, cleaning and analysis.' } },
-    { name: 'UNITY', type: 'fire', power: 75, years: 3, text: { pt: 'Jogos independentes na Unity, com C#.', en: 'Independent games in Unity, with C#.' } },
+    { name: 'UNITY', type: 'fire', power: 75, years: 3, text: { pt: 'Estudo de jogos na Unity, com C#.', en: 'Studying games in Unity, with C#.' } },
     { name: 'DESIGN', type: 'grass', power: 75, years: 4, text: { pt: 'Figma, Aseprite e Blender: interfaces, pixel art e 3D.', en: 'Figma, Aseprite and Blender: interfaces, pixel art and 3D.' } },
   ],
 
@@ -197,16 +197,16 @@ export const DATA = {
     about: {
       pt: [
         'Me chamam de Cabral desde o colégio. Virou Cabra, depois GOAT. Daí vem o bode e o thxcabra: the cabra.',
-        'Trabalho com software, IA e automação de dados. Fora do código sou nerd de tudo: RPG, mangá, anime, HQ, terror indie, ARG. Mas sempre volto pros jogos. Também coleciono carta de Pokémon, mangá, quadrinho e camisa de time de futebol e de basquete.',
+        'Trabalho com software, IA e automação de dados. Os projetos que eu mais curto misturam esporte e dados: um de NBA, outro de futebol. Fora do código sou nerd de tudo: RPG, mangá, anime, HQ, terror indie, ARG. Mas sempre volto pros jogos, que eu jogo e estudo. Também coleciono carta de Pokémon, mangá, quadrinho e camisa de time de futebol e de basquete.',
       ],
       en: [
         "People have called me Cabral since school. It became Cabra (goat, in Portuguese), then GOAT. That's where the goat comes from, and thxcabra: the cabra.",
-        "I work with software, AI and data automation. Outside of code I'm a nerd about everything: RPGs, manga, anime, comics, indie horror, ARGs. But I always come back to games. I also collect Pokémon cards, manga, comics and football and basketball jerseys.",
+        "I work with software, AI and data automation. My favorite projects mix sports and data: one about the NBA, one about football. Outside of code I'm a nerd about everything: RPGs, manga, anime, comics, indie horror, ARGs. But I always come back to games, which I play and study. I also collect Pokémon cards, manga, comics and football and basketball jerseys.",
       ],
     },
     looking: {
-      pt: 'Quero trabalhar na produção de jogos. E curto demais projeto com esporte e dados.',
-      en: 'I want to work in game production. I also really like projects that mix sports and data.',
+      pt: 'Quero trabalhar com esporte e dados. E se o assunto for jogo, pode puxar também.',
+      en: "I want to work with sports and data. And if you want to talk games, I'm in.",
     },
     recommend: [
       { name: 'Skyrim', steam: 489830 },

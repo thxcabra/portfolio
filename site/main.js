@@ -102,7 +102,7 @@ function repoData(g) {
   const rest = total - top3.reduce((a, [, b]) => a + b, 0);
   return `<div class="repo-data">
     <p class="langbar" aria-hidden="true">${[...top3, ...(rest > 0 ? [['', rest]] : [])].map(([, b], k) => `<i class="l${k}" style="flex:${b}"></i>`).join('')}</p>
-    <p class="tiny">${top3.map(([l, b]) => `${esc(l)} ${Math.round((100 * b) / total)}%`).join(' · ')}</p>
+    <p class="tiny">${top3.filter(([, b]) => b / total >= 0.01).map(([l, b]) => `${esc(l)} ${Math.round((100 * b) / total)}%`).join(' · ')}</p>
   </div>`;
 }
 const chips = (stack) => `<ul class="chips">${stack.map((s) => `<li class="chip c-${techColor(s)}">${esc(s)}</li>`).join('')}</ul>`;
