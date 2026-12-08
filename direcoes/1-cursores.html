@@ -19,7 +19,7 @@
 #cabra.mastiga img{animation:m .25s steps(2) infinite}@keyframes m{50%{translate:0 -5px}}
 #pular{position:fixed;right:16px;bottom:14px;z-index:120;min-height:44px;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
 dialog{border:0;padding:0;max-width:min(60rem,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#fffd}dialog img{width:100%;display:block}dialog div{padding:20px 0}dialog h2{margin:0 0 8px;font-size:34px;letter-spacing:-.04em;line-height:1}dialog p{margin:0 0 10px;max-width:40rem}dialog button{font:inherit;background:none;border:0;text-decoration:underline;padding:10px 0;cursor:pointer}
-</style></head><body><main id="tela" aria-label="João Cabral, engenheiro de software"></main><button id="pular">Pular</button><dialog></dialog>
+</style></head><body><main id="tela" aria-label="João Cabral, engenheiro de software"></main><dialog></dialog>
 <script type="module">
 import {projetos,contato,quero} from '/direcoes/comum.js';
 const tela=document.getElementById('tela'),W=()=>innerWidth,H=()=>innerHeight,fino=matchMedia('(min-width:800px)').matches,quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,36 +36,29 @@ async function leva(c,e,x,y,ms=800,dx=20,dy=20){await vai(c,e.x+dx,e.y+dy,500);e
 async function digita(c,el,t,v=42){let pal=null;for(const ch of t){if(ch===' '){el.append(' ');pal=null}else{if(!pal){pal=document.createElement('span');pal.style.whiteSpace='nowrap';el.append(pal)}pal.insertAdjacentHTML('beforeend',`<span class="sai">${ch}</span>`)}const u=(pal??el).getBoundingClientRect();c.style.setProperty('--t','60ms');c.style.translate=`${u.right}px ${u.bottom-10}px`;c.x=u.right;c.y=u.bottom;await dorme(v)}}
 // onde cada coisa termina: uma colagem, sem grade
 const alvo=fino?[[.36,.43,.29,-1],[.67,.07,.27,2],[.69,.5,.25,-2],[.41,.79,.16,1.5],[.61,.83,.13,-3]]:[[.05,.46,.52,-1],[.46,.56,.48,2],[.06,.67,.44,-2],[.56,.76,.36,1.5],[.14,.83,.3,-3]];
+// traz uma coisa de fora da tela já na mão do cursor
+async function traz(c,e,x,y,r,ms){const w=e.offsetWidth,h=e.offsetHeight;e.style.setProperty('--c',getComputedStyle(c).getPropertyValue('--c'));e.classList.add('sel');c.style.setProperty('--t','0ms');c.x=e.x+w*.5;c.y=e.y+h*.4;c.style.translate=`${c.x}px ${c.y}px`;e.getBoundingClientRect();
+ if(!rapido)e.style.transition=`transform ${ms}ms cubic-bezier(.3,.1,.2,1)`;e.x=x;e.y=y;e.r=r;mov(e);await vai(c,x+w*.5,y+h*.4,ms);e.style.transition='';e.classList.remove('sel')}
+// tudo ao mesmo tempo: cerca de 2,5 s, e cada coisa já funciona quando cai no lugar
 async function roda(){
- await dorme(500);
- const f=poe('frase','',W()*.045,H()*.07);f.setAttribute('role','heading');f.setAttribute('aria-level','1');if(!fino)f.style.cssText+=';max-width:90vw;font-size:11vw';
- await vai(joao,f.x,f.y+20,800);
- await digita(joao,f,'Desenvolvedor apaixonado por tecnologia',34);
- await Promise.all([vai(cabral,W()*.4,H()*.42,900),dorme(700)]);
- await fala(cabral,'cara. ninguém fala assim.',1600);
- // a cabra come a frase, letra por letra
- cabra.x=W()+60;cabra.style.setProperty('--t','0ms');cabra.style.translate=`${W()+60}px ${H()*.1}px`;await dorme(60);
- cabra.classList.add('mastiga');
- const letras=[...f.querySelectorAll('.sai')].reverse();
- for(let i=0;i<letras.length;i++){const b=letras[i].getBoundingClientRect();if(i%2===0)await vai(cabra,b.left-8,b.top-30,i?75:700);letras[i].style.visibility='hidden'}
- cabra.classList.remove('mastiga');f.textContent='';fala(cabra,'béé.',1200);
- vai(cabra,W()*.86,H()-150,1400);
- await vai(joao,f.x,f.y+20,600);await digita(joao,f,'Oi, eu sou o João Cabral.',48);
- const cards=[];const cw=Math.min(W()*.16,200);
- await vai(joao,W()*.08,H()*.46,500);
- for(let i=0;i<projetos.length;i++){const x=W()*.06+i*(cw*(fino?1.12:.8)),p=projetos[i],e=poe('proj',`<img src="${p.shots[0]}" alt="" style="aspect-ratio:16/10;object-fit:cover;object-position:top"><b>${p.nome}</b>`,x,H()*.46,cw);e.p=p;e.tabIndex=0;e.setAttribute('role','button');cards.push(e);await vai(joao,x+cw,H()*.46+cw*.62,220)}
- await fala(joao,'pronto, cinco cards',1200);
- await vai(cabral,W()*.3,H()*.62,500);await fala(cabral,'alinhado assim tem cara de IA',1700);
- const quem=[cabral,joao,cabral,joao,cabral];
- const move=async i=>{const[a,b,w,r]=alvo[i],e=cards[i];if(!rapido)e.style.transition='width .7s';e.r=r;e.style.width=W()*w+'px';await leva(quem[i],e,W()*a,H()*b,700);e.style.transition=''};
- await Promise.all([(async()=>{for(const i of[0,2,4])await move(i)})(),(async()=>{for(const i of[1,3])await move(i)})()]);
- const bh=H()*(fino?.62:.3),bode=poe('bode','<img src="assets/site/goat-ink.png" alt="O bode do Cabral">',-bh,H(),bh*.68);
- await leva(cabral,bode,fino?W()*.05:W()*.62,fino?H()-bh*.8:H()*.17,900,bh*.3,bh*.3);
  const rod=poe('rod',`Engenheiro de software. ${quero}<br><a href="${contato.email}">e-mail</a> · <a href="${contato.linkedin}">linkedin</a> · <a href="${contato.github}">github</a> · <a href="jogar">jogar o portfólio</a>`,fino?W()*.045:W()*.05,fino?H()*.25:H()*.2);if(!fino)rod.style.width='54vw';
- await vai(joao,rod.x+230,rod.y+70,500);
- await fala(joao,'agora é contigo. pode bagunçar.',1600);
- document.getElementById('pular').remove();
- vai(joao,-200,H()*.3,1500);vai(cabral,W()+200,H()*.6,1500);
+ const f=poe('frase','',W()*.045,H()*.07);f.setAttribute('role','heading');f.setAttribute('aria-level','1');f.setAttribute('aria-label','Oi, eu sou o João Cabral.');if(!fino)f.style.cssText+=';max-width:90vw;font-size:11vw';
+ const bh=H()*(fino?.62:.3),cards=projetos.map((p,i)=>{const[a,b,w]=alvo[i],e=poe('proj',`<img src="${p.shots[0]}" alt="" style="aspect-ratio:16/10;object-fit:cover;object-position:top"><b>${p.nome}</b>`,a>.5?W()+20:W()*a,a>.5?H()*b:H()+20,W()*w);e.p=p;e.tabIndex=0;e.setAttribute('role','button');return e});
+ const bode=poe('bode',`<img src="assets/site/goat-ink.png" alt="O bode do Cabral" style="aspect-ratio:376/551">`,-bh,fino?H()-bh*.8:H()*.17,bh*.68);
+ joao.style.setProperty('--t','0ms');joao.style.translate=`${f.x}px ${f.y}px`;
+ const escreve=async()=>{
+  await digita(joao,f,'Desenvolvedor apaixonado',13);
+  cabra.style.setProperty('--t','0ms');cabra.style.translate=`${W()*.7}px ${f.y-20}px`;cabra.getBoundingClientRect();cabra.classList.add('mastiga');
+  joao.querySelector('em').textContent='ei!';joao.classList.add('fala');
+  const letras=[...f.querySelectorAll('.sai')].reverse();
+  for(let i=0;i<letras.length;i+=2){const b=letras[i].getBoundingClientRect();await vai(cabra,b.left-8,b.top-10,i?34:260);letras[i].style.visibility='hidden';if(letras[i+1])letras[i+1].style.visibility='hidden'}
+  cabra.classList.remove('mastiga');joao.classList.remove('fala');f.textContent='';vai(cabra,W()*.86,H()-150,900);
+  await digita(joao,f,'Oi, eu sou o João Cabral.',17);
+ };
+ const arruma=async()=>{await traz(cabral,bode,fino?W()*.05:W()*.62,bode.y,0,380);for(let i=0;i<cards.length;i++){const[a,b,,r]=alvo[i];await traz(cabral,cards[i],W()*a,H()*b,r,320)}};
+ await Promise.all([escreve(),arruma()]);
+ document.body.dataset.pronto=Math.round(performance.now());
+ vai(joao,-200,H()*.3,700);vai(cabral,W()+200,H()*.6,700);
  vivo(cards.concat(bode,rod));
 }
 // depois: o visitante também é um cursor, e a cabra mexe no que estiver quieto
@@ -83,6 +76,5 @@ function abre(p){d.innerHTML=`<img src="${p.shots[0]}" alt=""><div><h2>${p.nome}
 addEventListener('pointerup',()=>{if(!pego)return;pego.i.classList.remove('pega');if(pego.m<5&&pego.i.p)abre(pego.i.p);pego=null});
 addEventListener('pointercancel',()=>{pego?.i.classList.remove('pega');pego=null});
 addEventListener('keydown',e=>{const p=document.activeElement?.p;if(p&&e.key==='Enter')abre(p)});
-document.getElementById('pular').onclick=()=>{rapido=true};
 roda();
 </script></body></html>
