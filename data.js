@@ -14,12 +14,12 @@ export const DATA = {
     id: '04201',
     since: 2022,   // TEMPO conta daqui (início em Ciência da Computação na UFSC)
     partner: 25,
-    role: { pt: 'Engenheiro de Software · Esporte e Dados · Game Dev', en: 'Software Engineer · Sports & Data · Game Dev' },
+    role: { pt: 'Engenheiro de Software · Esporte e Dados', en: 'Software Engineer · Sports & Data' },
     location: 'Palhoça, SC',
     languages: { pt: 'Português (nativo) · Inglês (fluente)', en: 'Portuguese (native) · English (fluent)' },
     about: {
-      pt: 'Sou engenheiro de software e curto demais projeto que junta esporte e dados: fiz um app de NBA e um de futebol europeu, e os dois estão nos projetos. No trabalho, crio automações e produtos com IA, do problema até a produção. Jogos eu estudo e curto muito. Por isso meu portfólio é um Centro Pokémon. Se você faz alguma coisa nessas áreas, me chama pra conversar.',
-      en: "I am a software engineer and I really like projects that mix sports and data: I made an NBA app and a European football one, and both are in the projects. At work I build automations and products with AI, from the problem to production. I also study and love games. That is why my portfolio is a Pokémon Center. If you make something in these areas, let's talk.",
+      pt: 'Sou engenheiro de software e curto demais projeto que junta esporte e dados: fiz um app de NBA e um de futebol europeu, e os dois estão nos projetos. No trabalho, crio automações e produtos com IA, do problema até a produção. Também estudo desenvolvimento de jogos. Por isso meu portfólio é um Centro Pokémon. Se você faz alguma coisa nessas áreas, me chama pra conversar.',
+      en: "I am a software engineer and I really like projects that mix sports and data: I made an NBA app and a European football one, and both are in the projects. At work I build automations and products with AI, from the problem to production. I also study game development. That is why my portfolio is a Pokémon Center. If you make something in these areas, let's talk.",
     },
   },
 
@@ -197,11 +197,11 @@ export const DATA = {
     about: {
       pt: [
         'Me chamam de Cabral desde o colégio. Virou Cabra, depois GOAT. Daí vem o bode e o thxcabra: the cabra.',
-        'Trabalho com software, IA e automação de dados. Os projetos que eu mais curto misturam esporte e dados: um de NBA, outro de futebol. Fora do código sou nerd de tudo: RPG, mangá, anime, HQ, terror indie, ARG. Mas sempre volto pros jogos, que eu jogo e estudo. Também coleciono carta de Pokémon, mangá, quadrinho e camisa de time de futebol e de basquete.',
+        'Trabalho com software, IA e automação de dados. Os projetos que eu mais curto misturam esporte e dados: um de NBA, outro de futebol. Também estudo desenvolvimento de jogos, com Unity e GameMaker, e faço pixel art e low poly. Fora do código sou nerd de tudo: RPG, mangá, anime, HQ, terror indie, ARG. Mas sempre volto pros jogos. E coleciono carta de Pokémon, mangá, quadrinho e camisa de time de futebol e de basquete.',
       ],
       en: [
         "People have called me Cabral since school. It became Cabra (goat, in Portuguese), then GOAT. That's where the goat comes from, and thxcabra: the cabra.",
-        "I work with software, AI and data automation. My favorite projects mix sports and data: one about the NBA, one about football. Outside of code I'm a nerd about everything: RPGs, manga, anime, comics, indie horror, ARGs. But I always come back to games, which I play and study. I also collect Pokémon cards, manga, comics and football and basketball jerseys.",
+        "I work with software, AI and data automation. My favorite projects mix sports and data: one about the NBA, one about football. I'm also studying game development, with Unity and GameMaker, and I make pixel art and low poly models. Outside of code I'm a nerd about everything: RPGs, manga, anime, comics, indie horror, ARGs. But I always come back to games. I also collect Pokémon cards, manga, comics and football and basketball jerseys.",
       ],
     },
     looking: {
