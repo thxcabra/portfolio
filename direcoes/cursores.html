@@ -1,35 +1,47 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>João Cabral</title><base href="../">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"}}</script>
 <style>
 /* Três cursores, três lados da mesma pessoa. Cada um desenha a sua parte e depois a apresenta. */
-*{box-sizing:border-box}:root{--joao:#1457ff;--cabral:#d42a14;--cabra:#8a3b00;--p:clamp(20px,3vw,48px);--v:20px}
-body{margin:0;background:#fff;color:#111;font:500 16px/1.4 'Instrument Sans',sans-serif}
-h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:3px}img{display:block;width:100%}button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-#app{position:relative;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:clamp(20px,3.2vh,36px) clamp(40px,5vw,88px);max-width:max(900px,min(1560px,166vh));margin:auto;padding:clamp(20px,3.4vh,40px) var(--p) 14px;overflow:clip}
-header{grid-column:1/-1}
-h1{font-size:clamp(38px,min(6.2vw,10.5vh),104px);line-height:1;letter-spacing:-.05em;font-weight:700;min-height:1em}h1 span{display:inline-block}h1 .w{white-space:nowrap}
-header p{margin-top:10px;font-size:clamp(17px,1.4vw,21px)}
-h2{display:flex;align-items:center;height:30px;margin-bottom:12px;font-size:19px;font-weight:600;color:var(--c)}h2 i{flex:none;width:var(--w,90px)}
-.joao{--c:var(--joao)}.cabral{--c:var(--cabral)}.cabra{--c:var(--cabra)}
-section.joao{grid-row:2/4}.pj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--v)}.pj li{grid-column:span 2}.pj li:nth-child(-n+2){grid-column:span 3}
-.it{display:block;width:100%;text-decoration:none}.it .im{display:block;overflow:hidden;background:#eee}.pj img{aspect-ratio:16/10;object-fit:cover;object-position:top}.it b{display:block;margin-top:7px;font-weight:700;line-height:1.25}.pj li:nth-child(-n+2) b{font-size:20px}.it small{display:block;font-size:15px;line-height:1.3;color:#555}
-.it:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--c,#111);outline-offset:3px}
-.it:hover .im,.it:focus-visible .im{box-shadow:0 0 0 3px var(--c)}
-.cv{display:grid;gap:10px}.cv b{display:block;font-weight:700;line-height:1.25}.cv span{color:#555}.ct{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}.ct a{padding:10px 0;font-weight:700}
-.ds{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--v)}.ds .im{background:none!important}.ds img{height:clamp(110px,18vh,190px);object-fit:contain}.gb{margin-top:var(--v)}.gb img{aspect-ratio:1200/480;object-fit:cover}
-/* desenhar: a coisa aparece do canto para fora, na mão do cursor */
+*{box-sizing:border-box}:root{--am:#ffd400;--az:#1437ff;--vm:#d91e0d;--pt:#111;--p:clamp(20px,3.6vw,64px);--v:20px}
+body{margin:0;background:var(--am);color:var(--pt);font:500 16px/1.4 Archivo,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:3px}img{display:block;width:100%}button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+#app{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,2.75fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 clamp(48px,6vw,110px);padding:0 var(--p);overflow:clip}
+.joao{--c:#fff;--t:var(--az)}.cabral{--c:var(--vm);--t:#fff}.cabra{--c:var(--pt);--t:#fff}
+/* a abertura: o nome, o retrato e o que sobrou do desenho */
+header{grid-column:1/-1;position:relative;height:clamp(400px,58vh,600px);display:flex;flex-direction:column;justify-content:center;padding-bottom:20px}
+h1{position:relative;z-index:3;width:min(62vw,8.6em);font-size:clamp(40px,min(6.9vw,12.5vh),128px);line-height:.95;letter-spacing:-.045em;font-weight:900;font-stretch:118%;min-height:1.9em}h1 span{display:inline-block}h1 .w{white-space:nowrap}
+.sub{position:relative;z-index:3;margin-top:22px;max-width:22em;text-wrap:balance;font-size:clamp(18px,1.75vw,28px);line-height:1.25;font-weight:600}
+.fundo,.rt{position:absolute;pointer-events:none}.fundo{z-index:-2;top:0;bottom:0;left:calc(-1*var(--p));right:calc(-1*var(--p));overflow:hidden}.fundo svg{width:100%;height:100%;display:block}
+.regua{position:absolute;z-index:-1;top:0;left:calc(-1*var(--p));right:calc(-1*var(--p));height:12px;background:repeating-linear-gradient(90deg,#111 0 1px,#0000 1px 12px);border-top:4px solid #111}
+.rt{right:calc(-1*var(--p));bottom:0;height:98%;aspect-ratio:480/620;z-index:1;pointer-events:auto}.rt canvas{position:absolute;inset:0;width:100%;height:100%}
+.marca{position:absolute;z-index:2;left:26%;top:19%;width:60%;height:52%;border:2px solid var(--az);pointer-events:none}.marca i{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--az);translate:-50% -50%}
+.bola{position:absolute;z-index:2;left:56%;bottom:-64px;width:clamp(110px,11vw,170px);aspect-ratio:1;pointer-events:none}.d20{position:absolute;right:-8px;top:-46px;width:78px;aspect-ratio:1;pointer-events:none}[data-3d] canvas{width:100%;height:100%;image-rendering:pixelated}
+#risco{position:absolute;left:0;top:0;width:1px;height:1px;z-index:2;overflow:visible;pointer-events:none;fill:none;stroke:var(--vm);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+h2{display:flex;align-items:center;height:30px;margin-bottom:14px;font-size:20px;font-weight:700}h2 i{flex:none;width:var(--w,90px)}
+/* João: o campo azul */
+section{position:relative;min-width:0}section.joao{grid-row:2/4;color:#fff;padding:34px 0 48px}.campo{position:absolute;z-index:-1;top:0;bottom:0;left:calc(-1*var(--p));right:calc(-1*clamp(24px,3vw,55px));background:var(--az);overflow:hidden}.campo svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffffff3d;stroke-width:3}
+.pj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px var(--v)}.pj li{grid-column:span 2}.pj li:nth-child(-n+2){grid-column:span 3}
+.it{display:block;width:100%;text-decoration:none}.it .im{display:block;overflow:hidden}.pj img{aspect-ratio:16/10;object-fit:cover;object-position:top}.it b{display:block;margin-top:9px;font-weight:800;line-height:1.15;font-size:19px}.pj li:nth-child(-n+2) b{font-size:26px;font-stretch:115%}.it small{display:block;margin-top:3px;font-size:16px;line-height:1.3}
+:focus-visible{outline:3px solid var(--c,#111);outline-offset:3px}.it:hover .im,.it:focus-visible .im{box-shadow:0 0 0 4px var(--c)}
+section.cabral{padding:34px 0 30px}.cv{display:grid;gap:12px}.cv b{display:block;font-weight:800;font-size:21px;line-height:1.15}.ct{display:flex;flex-wrap:wrap;gap:0 20px}.ct a{padding:10px 0;font-weight:800;font-size:18px;text-decoration-thickness:3px}
+section.cabra{padding-bottom:48px}.ds{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--v)}.ds img{height:clamp(84px,8vw,150px);object-fit:contain}.ds .px img{image-rendering:pixelated}.ds .ch img{object-fit:cover}.gb{margin-top:var(--v)}.gb img{aspect-ratio:1200/540;object-fit:cover}
+#pixel{position:absolute;z-index:-2;right:-5vw;bottom:-16vw;width:36vw;image-rendering:pixelated;pointer-events:none}
 .d{clip-path:inset(0 100% 100% 0)}
 .sel{position:absolute;z-index:8;border:2px solid var(--c);pointer-events:none}
 .cur{position:absolute;left:0;top:0;z-index:10;display:flex;pointer-events:none;will-change:transform}
-.cur svg{width:18px;height:20px;flex:none;fill:var(--c)}.cur img{width:26px;image-rendering:pixelated;margin:-16px 3px 0 0}.cur span{margin:9px 0 0 -3px;padding:2px 9px 3px;border-radius:3px;background:var(--c);color:#fff;font-size:15px;line-height:1.35;font-weight:600;white-space:nowrap}
-.cur.dir{flex-direction:row-reverse}
-dialog{border:0;padding:0;width:min(980px,94vw);max-height:94vh;background:#fff;color:inherit}dialog::backdrop{background:#111a}dialog>img{aspect-ratio:16/9;object-fit:cover;object-position:top}dialog.arte>img{aspect-ratio:auto;max-height:78vh;object-fit:contain}.fc{padding:22px 28px 26px}.fc h3{font-size:34px;letter-spacing:-.04em;line-height:1.1}.fc p{margin:8px 0;max-width:42rem;font-size:18px}.fc div{display:flex;gap:24px}.fc a,.fc button{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline}
-@media(max-width:899px){#app{display:block}header,.joao,.cabral{margin-bottom:40px}.pj{grid-template-columns:1fr 1fr}.pj li{grid-column:span 1!important}.pj li:nth-child(1),.pj li:nth-child(2){grid-column:1/-1!important}.pj li:nth-child(5){grid-column:1/-1!important}}
+.cur svg{width:20px;height:22px;flex:none;fill:var(--c);overflow:visible}.cur.joao svg{stroke:var(--az);stroke-width:1.5}.cur img{width:28px;image-rendering:pixelated;margin:-16px 3px 0 0}.cur span{margin:8px 0 0 -3px;padding:3px 10px;background:var(--c);color:var(--t);font-size:16px;line-height:1.3;font-weight:700;white-space:nowrap}
+dialog{border:0;padding:0;width:min(1000px,94vw);max-height:94vh;background:#fff;color:var(--pt)}dialog::backdrop{background:#1437ffd9}dialog .g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}dialog .g img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/10;object-fit:cover;object-position:top}dialog .g img{max-height:60vh}dialog .g img:not(:only-child){flex-basis:86%;width:86%}dialog.arte img{max-height:78vh;object-fit:contain}.fc{padding:22px 28px 26px}.fc h3{font-size:38px;font-weight:900;font-stretch:115%;letter-spacing:-.03em;line-height:1.1}.fc p{margin:8px 0;max-width:42rem;font-size:18px}.fc div{display:flex;gap:24px}.fc a,.fc button{min-height:44px;display:inline-flex;align-items:center;font-weight:800;text-decoration:underline}
+@media(max-width:1199px){.d20{display:none}h2{font-size:17px}.ct{gap:0 14px}.ct a{font-size:16px}}
+@media(max-width:899px){.d20{display:none}#app{display:block}header{height:auto;display:block;padding:52px 0 0}h1{width:auto;font-size:clamp(38px,11.4vw,88px)}.fundo{top:auto;height:min(118vw,540px)}.regua{z-index:0}.rt{position:relative;right:auto;height:auto;width:min(100%,430px);margin:18px auto 0}.bola{left:auto;right:0;bottom:-40px}section.joao,section.cabral{margin:0}.campo{right:calc(-1*var(--p))}.pj{grid-template-columns:1fr 1fr}.pj li{grid-column:span 1!important}.pj li:nth-child(1),.pj li:nth-child(2),.pj li:nth-child(5){grid-column:1/-1!important}#pixel{width:110vw;right:-30vw}.ds img{height:26vw}}
 </style></head><body><div id="app">
-<header><h1 aria-label="Oi, eu sou o João Cabral."></h1><p>Engenheiro de software. Quero trabalhar com esporte e dados.</p></header>
-<main style="display:contents"><section class="joao"><h2 aria-label="João programa"><i></i>programa</h2><ul class="pj"></ul></section>
+<header><div class="fundo" aria-hidden="true"><svg viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMid slice"><circle cx="1225" cy="235" r="220" fill="#d91e0d"/><g fill="none" stroke="#1437ff" stroke-width="13"><circle cx="1400" cy="430" r="90"/><circle cx="1400" cy="430" r="140"/><circle cx="1400" cy="430" r="190"/><circle cx="1400" cy="430" r="240"/></g><path d="M700 520C800 250 860 110 1010 60" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/><g stroke="#111" stroke-width="1" opacity=".55"><path d="M0 92H1440M0 405H1440M992 0V520M1268 0V520"/></g><g fill="#fff"><path d="M880 0h46v46h-46zM926 46h46v46h-46zM834 46h46v46h-46zM880 92h46v46h-46z"/></g><g fill="#111"><path d="M930 400h30v30h-30zM960 430h30v30h-30zM990 400h30v30h-30zM960 370h30v30h-30z"/></g></svg></div><i class="regua" aria-hidden="true"></i>
+<h1 aria-label="Oi, eu sou o João Cabral."></h1><p class="sub">Trabalho com criação de apps, dados esportivos, IA e jogos.</p>
+<div class="rt"><canvas class="foto d" role="img" aria-label="João Cabral, com chifres de bode desenhados"></canvas><canvas class="chifre d" aria-hidden="true"></canvas><div class="marca" aria-hidden="true"><i style="left:0;top:0"></i><i style="left:50%;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:50%"></i><i style="left:100%;top:50%"></i><i style="left:0;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:100%;top:100%"></i></div></div>
+<div class="bola" data-3d="ball" aria-hidden="true"></div><svg id="risco" aria-hidden="true"><path/></svg></header>
+<main style="display:contents"><section class="joao"><div class="campo" aria-hidden="true"><svg viewBox="0 0 105 68" preserveAspectRatio="xMidYMid slice"><path vector-effect="non-scaling-stroke" d="M2 2H103V66H2ZM52.5 2V66M2 13.84H18.5V54.16H2M103 13.84H86.500V54.16H103M18.5 26.7A9.15 9.15 0 0 1 18.5 41.3M86.5 26.7A9.15 9.15 0 0 0 86.5 41.3M61.65 34A9.15 9.15 0 1 1 43.35 34A9.15 9.15 0 1 1 61.65 34"/></svg></div><h2 aria-label="João programa"><i></i>programa</h2><ul class="pj"></ul></section>
 <section class="cabral"><h2 aria-label="Cabral trabalha"><i></i>trabalha</h2><div class="cv"></div></section>
-<section class="cabra"><h2 aria-label="Cabra desenha e joga"><i></i>desenha e joga</h2><ul class="ds"></ul><div class="gb"></div></section></main></div><dialog></dialog>
+<section class="cabra"><div class="d20" data-3d="d20" aria-hidden="true"></div><h2 aria-label="Cabra desenha e joga"><i></i>desenha e joga</h2><ul class="ds d"></ul><div class="gb"></div></section></main><canvas id="pixel" width="45" height="75" aria-hidden="true"></canvas></div><dialog></dialog>
 <script type="module">
 import {projetos,empregos,contato} from '/direcoes/comum.js';
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app'),h1=$('h1'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,mouse=matchMedia('(hover: hover)').matches;
@@ -37,7 +49,7 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const DIZ={Magnifyer:'a NBA inteira, em português',PitchIQ:'a IA lê a pergunta, o número vem dos dados','Site da MOIC':'o lead cai direto no CRM',CallSync:'a call vira tarefa no Notion',Furioso:'fala como torcedor da FURIA'};
 $('.pj').innerHTML=projetos.map((p,i)=>`<li><button class="it d" data-p="${i}" data-diz="${DIZ[p.nome]}"><span class="im"><img src="${p.shots[0]}" alt=""></span><b>${p.nome}</b><small>${p.frase}</small></button></li>`).join('');
 $('.cv').innerHTML=empregos.slice(0,2).map(e=>`<p class="d"><b>${e.papel}</b><span>MOIC Digital, ${e.quando}</span></p>`).join('')+`<p class="ct d"><a href="${contato.email}" data-diz="pode chamar">E-mail</a><a href="${contato.linkedin}" target="_blank" rel="noopener" data-diz="o currículo tá aqui">LinkedIn</a><a href="${contato.github}" target="_blank" rel="noopener" data-diz="o código tá aqui">GitHub</a></p>`;
-$('.ds').innerHTML=[['goat-ink','O bode do Cabral','esse sou eu'],['law-chopper','Law e Chopper, de One Piece, em nanquim','nanquim'],['pen-portrait','Retrato em caneta azul','caneta bic mesmo']].map(([f,a,t])=>`<li><button class="it d" data-arte="${f}" data-diz="${t}"><span class="im"><img src="assets/site/${f}.png" alt="${a}"></span></button></li>`).join('').replace('caneta bic mesmo','caneta azul');
+$('.ds').innerHTML=[['goat-ink.png','O bode do Cabral','esse sou eu',''],['law-chopper.png','Law e Chopper, de One Piece, em nanquim','nanquim',''],['pen-portrait.png','Retrato em caneta azul','caneta azul',''],['firecat.png','Um gato de fogo em pixel art','esse morde','px'],['poster-cbjr.jpg','Pôster de Só os Loucos Sabem','só os loucos sabem','ch'],['kakashi.png','Kakashi em pixel art','pixel por pixel','ch']].map(([f,a,t,k])=>`<li><button class="it" data-arte="${f}" data-diz="${t}"><span class="im ${k}"><img src="assets/site/${f}" alt="${a}"></span></button></li>`).join('');
 $('.gb').innerHTML='<a class="it d" href="jogar" data-diz="dá pra jogar, béé"><span class="im"><img src="assets/og.png" alt=""></span><b>Jogar este portfólio num GBA</b></a>';
 const seta='<svg viewBox="0 0 18 20"><path d="M1 1l16 8-7 2-3.500 7z"/></svg>';
 const C={};for(const[k,n,ic]of[['joao','joão',seta],['cabral','cabral',seta],['cabra','cabra','<img src="assets/site/goat-pixel.png" alt="">']]){const e=document.createElement('div');e.className='cur '+k;e.setAttribute('aria-hidden','true');e.innerHTML=ic+`<span>${n}</span>`;app.append(e);C[k]={e,n,x:0,y:0,t:$('span',e)}}
@@ -47,30 +59,47 @@ function vai(c,x,y,ms=260){const de=getComputedStyle(c.e).transform;c.x=x;c.y=y;
 const casa=k=>{const b=caixa($(`section.${k} h2`));return[b.x,b.y-(k==='cabra'?4:7)]};
 function volta(k,ms=260){const c=C[k];c.t.textContent=c.n;c.e.classList.remove('dir');return vai(c,...casa(k),ms)}
 for(const k in C)$(`section.${k} h2`).style.setProperty('--w',C[k].e.offsetWidth+8+'px');
-async function desenha(k,e,ms){const c=C[k],b=caixa(e);await vai(c,b.x,b.y,90);const q=document.createElement('div');q.className='sel '+k;q.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;margin:0;display:block`;app.append(q);const o={duration:ms,easing:EASE,fill:'both'};
+async function desenha(k,e,ms){const c=C[k],b=caixa(e);await vai(c,b.x,b.y,60);const q=document.createElement('div');q.className='sel '+k;q.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;margin:0;display:block`;app.append(q);const o={duration:ms,easing:EASE,fill:'both'};
  e.animate([{clipPath:'inset(0 100% 100% 0)'},{clipPath:'inset(0 0 0 0)'}],o);q.animate([{width:0,height:0},{width:b.w+'px',height:b.h+'px'}],o);await vai(c,b.x+b.w,b.y+b.h,ms);pronto(e);q.remove()}
 function pronto(e){e.getAnimations().forEach(a=>a.cancel());e.classList.remove('d')}
 const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 async function digita(c,t,v){h1.innerHTML='';let w=null;const n0=performance.now();for(let i=0;i<t.length;i++){if(t[i]===' '){h1.append(' ');w=null}else{if(!w){w=document.createElement('span');w.className='w';h1.append(w)}const s=document.createElement('span');s.className='l';s.textContent=t[i];w.append(s)}const u=caixa(h1.lastElementChild);vai(c,u.x+u.w,u.y+u.h*.7,0);const falta=n0+(i+1)*v-performance.now();if(falta>2)await dorme(falta)}}
+// Cabral sublinha o nome
+function risca(ms){const r=document.createRange();r.selectNodeContents(h1);const l=[...r.getClientRects()].pop(),a=$('header').getBoundingClientRect(),p=$('#risco path'),x=l.left-a.left,y=l.bottom-a.top-l.height*.02,w=l.width;p.setAttribute('d',`M${x+4} ${y+6}C${x+w*.3} ${y-7} ${x+w*.65} ${y-5} ${x+w*.96} ${y-2}C${x+w*.7} ${y+3} ${x+w*.52} ${y+7} ${x+w*.42} ${y+14}`);const n=p.getTotalLength();if(ms&&!quieto)p.animate([{strokeDasharray:`${n} ${n}`,strokeDashoffset:n},{strokeDasharray:`${n} ${n}`,strokeDashoffset:0}],{duration:ms,easing:EASE})}
 const FINAL='Oi, eu sou o João Cabral.';
 async function texto(){const c=C.cabral,g=C.cabra;await digita(c,'Desenvolvedor apaixonado',11);
- const L=$$('.l',h1).reverse(),b0=caixa(L[0]);vai(g,app.clientWidth-90,b0.y+20,0);await vai(g,b0.x+b0.w,b0.y+b0.h*.5,220);c.t.textContent='ei!';
- for(let i=0;i<L.length;i+=3){const b=caixa(L[i]);await vai(g,b.x,b.y+b.h*.5-(i%2)*8,36);L.slice(i,i+3).forEach(l=>l.style.visibility='hidden')}
- const d=(async()=>{for(const e of $$('section.cabra .d'))await desenha('cabra',e,120);volta('cabra')})();
- c.t.textContent='cabral';await digita(c,FINAL,13);for(const e of $$('section.cabral .d'))await desenha('cabral',e,100);volta('cabral');await d}
-async function projs(){for(const e of $$('section.joao .d'))await desenha('joao',e,190);volta('joao')}
-let montado=false;
+ const L=$$('.l',h1).reverse(),b0=caixa(L[0]);vai(g,app.clientWidth-90,b0.y+20,0);await vai(g,b0.x+b0.w,b0.y+b0.h*.5,170);c.t.textContent='ei!';
+ for(let i=0;i<L.length;i+=4){const b=caixa(L[i]);await vai(g,b.x,b.y+b.h*.5-(i%2)*8,36);L.slice(i,i+4).forEach(l=>l.style.visibility='hidden')}
+ const d=(async()=>{await desenha('cabra',$('.chifre'),200);for(const e of $$('section.cabra .d'))await desenha('cabra',e,120);volta('cabra')})();
+ c.t.textContent='cabral';await digita(c,FINAL,13);risca(260);for(const e of $$('section.cabral .d'))await desenha('cabral',e,100);volta('cabral');await d}
+async function projs(){await desenha('joao',$('.foto'),220);for(const e of $$('section.joao .d'))await desenha('joao',e,150);volta('joao')}
+let montado=false,inicio=0;
 async function monta(){if(!quieto){for(const k in C)vai(C[k],...casa(k),0);await Promise.all([texto(),projs()])}fim()}
-function fim(){if(montado)return;montado=true;$$('.d').forEach(pronto);$$('.sel').forEach(e=>e.remove());h1.textContent=FINAL;for(const k in C)volta(k,200);document.body.dataset.pronto=Math.round(performance.now())}
+function fim(){if(montado)return;montado=true;$$('.d').forEach(pronto);$$('.sel').forEach(e=>e.remove());h1.textContent=FINAL;risca(0);for(const k in C)volta(k,200);document.body.dataset.pronto=Math.round(performance.now());document.body.dataset.ini=Math.round(inicio);setTimeout(()=>tres(),250)}
 // depois: passou por uma coisa, o dono dela vem e comenta
-let sai=0;function aponta(a){if(!montado)return;clearTimeout(sai);const k=['joao','cabral','cabra'].find(k=>a.closest('.'+k)),c=C[k],alvo=$('.im',a)??a,b=caixa(alvo);for(const o in C)if(o!==k&&C[o].t.textContent!==C[o].n)volta(o);c.t.textContent=a.dataset.diz;const w=c.e.offsetWidth,emb=alvo!==a&&b.h>120;let x=emb?b.x+14:b.x+b.w*.4,y=emb?b.y+b.h-46:b.y+b.h-6;x=Math.max(4,Math.min(x,app.clientWidth-w-8));vai(c,x,y,220)}
+let sai=0;function aponta(a){if(!montado)return;clearTimeout(sai);const k=['joao','cabral','cabra'].find(k=>a.closest('.'+k))??'cabra',c=C[k],alvo=$('.im',a)??$('.marca',a)??a,b=caixa(alvo);for(const o in C)if(o!==k&&C[o].t.textContent!==C[o].n)volta(o);c.t.textContent=a.dataset.diz;const w=c.e.offsetWidth,emb=alvo!==a&&b.h>120;let x=emb?b.x+14:b.x+b.w*.4,y=emb?b.y+b.h-46:b.y+b.h-6;x=Math.max(4,Math.min(x,app.clientWidth-w-8));vai(c,x,y,220)}
 function larga(){clearTimeout(sai);sai=setTimeout(()=>{if(montado)for(const k in C)if(C[k].t.textContent!==C[k].n)volta(k)},180)}
 if(mouse)app.addEventListener('pointerover',e=>{const a=e.target.closest('[data-diz]');a?aponta(a):larga()});
 app.addEventListener('focusin',e=>{const a=e.target.closest('[data-diz]');if(a?.matches(':focus-visible'))aponta(a)});app.addEventListener('focusout',larga);app.addEventListener('pointerleave',larga);
-addEventListener('resize',()=>{fim();for(const k in C)volta(k,0)});
-const d=$('dialog');app.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),a=e.target.closest('[data-arte]');if(!p&&!a)return;d.className=a?'arte':'';if(p){const q=projetos[p.dataset.p];d.innerHTML=`<img src="${q.shots[0]}" alt=""><div class="fc"><h3>${q.nome}</h3><p>${q.texto}</p><div><a href="${q.link}" target="_blank" rel="noopener">${q.rotulo}</a><button>Fechar</button></div></div>`}else d.innerHTML=`<img src="assets/site/${a.dataset.arte}.png" alt=""><div class="fc"><div><button>Fechar</button></div></div>`;$('button',d).onclick=()=>d.close();d.showModal()});d.onclick=e=>{if(e.target===d)d.close()};
+addEventListener('resize',()=>{fim();risca(0);for(const k in C)volta(k,0)});
+const d=$('dialog');app.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),a=e.target.closest('[data-arte]');if(!p&&!a)return;d.className=a?'arte':'';if(p){const q=projetos[p.dataset.p];d.innerHTML=`<div class="g" tabindex="0" aria-label="Imagens do projeto">${q.shots.map(x=>`<img src="${x}" alt="">`).join('')}</div><div class="fc"><h3>${q.nome}</h3><p>${q.texto}</p><div><a href="${q.link}" target="_blank" rel="noopener">${q.rotulo}</a><button>Fechar</button></div></div>`}else d.innerHTML=`<img src="assets/site/${a.dataset.arte}" alt=""><div class="fc"><div><button>Fechar</button></div></div>`;$('button',d).onclick=()=>d.close();d.showModal()});d.onclick=e=>{if(e.target===d)d.close()};
 // espera a fonte e o layout, no máximo 400 ms
-await Promise.race([document.fonts.ready,dorme(400)]);for(const k in C)$(`section.${k} h2`).style.setProperty('--w',C[k].e.offsetWidth+8+'px');
+// o retrato: a foto recortada, em retícula. o mouse revela o bode, encaixado pelos óculos.
+const carrega=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const retrato=Promise.all(['me-night.jpg','goat-ink.png','goat-pixel.png'].map(x=>carrega('assets/site/'+x))).then(([ft,ink,px])=>{
+ if(px){const c=$('#pixel'),g=c.getContext('2d');g.drawImage(px,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#f2bd00';g.fillRect(0,0,45,75)}
+ if(!ft||!ink)return;
+ const W=480,H=620,DY=86,K=2,P=6,REC=[[0,654],[0,560],[58,470],[58,425],[120,395],[165,398],[180,385],[160,335],[138,275],[138,220],[150,190],[146,130],[165,85],[200,50],[250,31],[310,34],[357,65],[390,110],[396,170],[395,240],[380,290],[358,350],[345,395],[400,388],[480,430],[480,654]];
+ const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d',{willReadFrequently:true});q.beginPath();REC.forEach(([x,y])=>q.lineTo(x,y+DY));q.clip();q.drawImage(ft,0,DY);const D=q.getImageData(0,0,W,H).data;
+ const pts=[],a=.5;for(let u=-W;u<W+H;u+=P)for(let v=-W;v<W+H;v+=P){const x=u*Math.cos(a)-v*Math.sin(a),y=u*Math.sin(a)+v*Math.cos(a);if(x<0||y<0||x>=W||y>=H)continue;const k=((y|0)*W+(x|0))*4;if(D[k+3]<128)continue;const L=(D[k]*.5+D[k+1]*.35+D[k+2]*.15)/255,t=Math.max(0,Math.min(1,(L-.07)/.5));pts.push([x,y,Math.sqrt(1-t)*P*.74])}
+ const c=$('.foto'),g=c.getContext('2d');c.width=W*K;c.height=H*K;
+ function pinta(mx,my){const R=128;g.setTransform(K,0,0,K,0,0);g.clearRect(0,0,W,H);g.save();g.beginPath();REC.forEach(([x,y])=>g.lineTo(x,y+DY));g.fillStyle='#fff';g.fill();g.restore();g.fillStyle='#111';g.beginPath();for(const[x,y,r]of pts){if(r<.35)continue;if(mx!=null&&Math.hypot(x-mx,y-my)<R)continue;g.moveTo(x+r,y);g.arc(x,y,r,0,7)}g.fill();
+  if(mx!=null){g.save();g.beginPath();g.arc(mx,my,R,0,7);g.clip();g.fillStyle='#ffd400';g.fillRect(0,0,W,H);g.drawImage(ink,33,21+DY,376*1.1,551*1.1);g.restore();g.strokeStyle='#1437ff';g.lineWidth=2;g.beginPath();g.arc(mx,my,R,0,7);g.stroke()}}
+ pinta();const z=$('.rt');let pd=0;z.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();cancelAnimationFrame(pd);pd=requestAnimationFrame(()=>pinta((e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H))});z.addEventListener('pointerleave',()=>{cancelAnimationFrame(pd);pinta()});
+ // os chifres e as orelhas do desenho
+ const h=$('.chifre'),w=h.getContext('2d');h.width=W*K;h.height=H*K;w.setTransform(K,0,0,K,0,0);const S=1.22,ox=25,oy=36;w.translate(ox,oy);w.scale(S,S);w.beginPath();for(const r of[[[0,0],[150,0],[150,70],[108,90],[96,162],[0,130]],[[230,0],[376,0],[376,120],[302,146],[288,84],[230,74]]])r.forEach(([x,y],i)=>i?w.lineTo(x,y):w.moveTo(x,y));w.clip();w.drawImage(ink,0,0)});
+const tres=()=>import('/site/scene3d.js').then(({mountPS1})=>$$('[data-3d]').forEach(e=>mountPS1(e,{reduced:quieto,kind:e.dataset['3d'],label:'',visits:1}))).catch(()=>{});
+await Promise.race([Promise.all([document.fonts.load('900 60px Archivo'),retrato]),dorme(700)]);for(const k in C)$(`section.${k} h2`).style.setProperty('--w',C[k].e.offsetWidth+8+'px');
 $$('.it img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{if(montado)for(const k in C)volta(k,0)})});
-monta();
+inicio=performance.now();monta();
 </script></body></html>
