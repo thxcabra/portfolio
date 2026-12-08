@@ -171,6 +171,7 @@ main > section { width: var(--page); margin: 0 auto; padding-block: clamp(3.5rem
 /* ---------- projects ---------- */
 .ball { position: absolute; right: 0; top: clamp(2.5rem, 5vw, 4rem); width: clamp(6rem, 12vw, 9rem); aspect-ratio: 1; }
 #projetos .sec-head { padding-right: clamp(6rem, 12vw, 9rem); }   /* the ball sits beside the heading, never on the text */
+@media (max-width: 420px) { .ball { width: 4rem; } #projetos .sec-head { padding-right: 4.25rem; } #projetos .title { font-size: 1.75rem; } }
 .project-grid { display: grid; gap: clamp(2.5rem, 5vw, 3rem) clamp(1.25rem, 3vw, 2rem); padding-top: 1rem; align-items: start; }
 @media (min-width: 700px) { .project-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .project-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -471,3 +472,12 @@ main > section { width: var(--page); margin: 0 auto; padding-block: clamp(3.5rem
 @keyframes confetti { 0% { translate: 0 0; rotate: 0deg; } 35% { translate: var(--x) var(--y); } 85% { opacity: 1; } 100% { opacity: 0; translate: calc(var(--x) * 1.4) calc(var(--y) + 16rem); rotate: 600deg; } }
 @keyframes blackout { 0% { opacity: 1; } 6% { opacity: .15; } 10% { opacity: 1; } 86% { opacity: 1; } 90% { opacity: .25; } 94% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes flicker { 0%, 30% { opacity: 0; } 34%, 58% { opacity: 1; } 60% { opacity: 0; } 62%, 80% { opacity: 1; } 82%, 100% { opacity: 0; } }
+
+/* ---------- the plain text in index.html (tools/static.mjs): read by search engines and without JavaScript.
+   With JavaScript it stays hidden until main.js replaces it, or shows up after 4 s if that never happens. ---------- */
+.plain { width: var(--page); margin: 3rem auto; }
+.plain :is(h1, h2) { font-family: var(--title); font-weight: 400; line-height: 1.1; }
+.plain h2 { margin-top: 3rem; color: var(--orange); }
+.plain p { max-width: 70ch; }
+.js .plain { visibility: hidden; animation: plain-in 0s 4s forwards; }
+@keyframes plain-in { to { visibility: visible; } }

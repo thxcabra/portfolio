@@ -32,14 +32,14 @@ export const DATA = {
     {
       name: 'MAGNIFYER', dex: 164, pokemon: 'NOCTOWL', types: ['normal', 'flying'], year: 2026,
       kind: { pt: 'APP WEB', en: 'WEB APP' },
-      pitch: { pt: 'Jogos ao vivo, tabela e história da NBA, em português.', en: 'Live NBA scores, standings and history, Portuguese-first.' },
+      pitch: { pt: 'Placares, tabela e história da NBA, em português.', en: 'NBA scores, standings and history, Portuguese-first.' },
       text: {
-        pt: 'Um app de NBA para todo mundo, feito primeiro em português. Tem jogos ao vivo, classificação, chave dos playoffs, times, jogadores, drafts e prêmios. Cada jogador ganha um arquétipo tático.',
-        en: 'An NBA app for everyone, built Portuguese-first. Live games, standings, the playoff bracket, teams, players, drafts and awards. Every player is classified into a tactical archetype.',
+        pt: 'Um app de NBA para todo mundo, feito primeiro em português. Tem placares, classificação, chave dos playoffs, times, jogadores, drafts e prêmios, com dados de 2021-22 a 2025-26. Cada jogador ganha um arquétipo tático.',
+        en: 'An NBA app for everyone, built Portuguese-first. Scores, standings, the playoff bracket, teams, players, drafts and awards, with data from 2021-22 to 2025-26. Every player is classified into a tactical archetype.',
       },
       stack: ['NEXT.JS', 'PYTHON', 'FASTAPI', 'SUPABASE'],
       links: { repo: 'https://github.com/thxcabra/Magnifyer-Glass' },
-      shots: ['assets/projects/magnifyer/home.png', 'assets/projects/magnifyer/drafts.png'],
+      shots: ['assets/projects/magnifyer/home.webp', 'assets/projects/magnifyer/game.webp'],
     },
     {
       name: 'PORTFOLIO', dex: 6, pokemon: 'CHARIZARD', types: ['fire', 'flying'], year: 2026,
@@ -63,7 +63,7 @@ export const DATA = {
       },
       stack: ['PYTHON', 'FASTAPI', 'REACT', 'GEMINI'],
       links: { repo: 'https://github.com/thxcabra/PitchIQ' },
-      shots: ['search', 'profile', 'chat', 'team', 'competition'].map((n) => `assets/projects/pitchiq/${n}.png`),
+      shots: ['search', 'profile', 'chat', 'team', 'competition'].map((n) => `assets/projects/pitchiq/${n}.webp`),
     },
     {
       name: 'FURIOSO', dex: 53, pokemon: 'PERSIAN', types: ['normal'], year: 2025,
@@ -75,7 +75,7 @@ export const DATA = {
       },
       stack: ['PYTHON', 'TELEGRAM', 'OPENROUTER', 'TAVILY'],
       links: { repo: 'https://github.com/thxcabra/Furioso-Bot' },
-      shots: ['assets/projects/furioso/commands.png'],
+      shots: ['assets/projects/furioso/commands.webp'],
     },
     {
       name: 'CALLSYNC', dex: 201, form: 'c', pokemon: 'UNOWN', types: ['psychic'], year: 2026,
@@ -87,7 +87,7 @@ export const DATA = {
       },
       stack: ['REACT', 'EXPRESS', 'GEMINI', 'NOTION API'],
       links: { repo: 'https://github.com/thxcabra/CallSync' },
-      shots: ['assets/projects/callsync/projects.png', 'assets/projects/callsync/call.png', 'assets/projects/callsync/analysis.png'],
+      shots: ['assets/projects/callsync/projects.webp', 'assets/projects/callsync/call.webp', 'assets/projects/callsync/analysis.webp'],
     },
     {
       name: 'MOIC SITE', dex: 233, pokemon: 'PORYGON2', types: ['normal'], year: 2026,
@@ -269,7 +269,7 @@ export const DATA = {
       { src: 'assets/site/poster-cbjr.jpg', kind: 'photo', w: 720, h: 701, alt: { pt: 'Pôster de Só os Loucos Sabem, do Charlie Brown Jr.', en: "A poster for Charlie Brown Jr.'s Só os Loucos Sabem" } },
       { src: 'assets/site/firecat.png', kind: 'pixel', bg: 'orange', w: 57, h: 52, alt: { pt: 'Um gato de fogo em pixel art', en: 'A fire cat in pixel art' } },
       { src: 'assets/site/pen-portrait.png', kind: 'ink', w: 614, h: 720, alt: { pt: 'Retrato de um senhor de óculos, em caneta azul', en: 'Portrait of an old man in glasses, in blue ballpoint' } },
-      { src: 'assets/site/pokeball.gif', kind: 'dark', w: 1000, h: 1000, alt: { pt: 'Pokébola low poly, estilo PS1', en: 'Low poly Poké Ball, PS1 style' } },
+      { src: 'assets/site/pokeball.webp', kind: 'dark', w: 1000, h: 1000, alt: { pt: 'Pokébola low poly, estilo PS1', en: 'Low poly Poké Ball, PS1 style' } },
     ],
     ui: {
       pt: {

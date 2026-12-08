@@ -5,7 +5,7 @@ never redrawing:
   goat-pixel.png  the waving pixel goat (material/6.png, 90x90), cropped to its pixels
   firecat.png     the fire creature: the transparency checkerboard baked into the export (two greys) becomes
                   transparent, and the 16x upscale goes back to one pixel per pixel
-  pokeball.gif    the PS1-style low poly Poké Ball turning (material/9.gif), as is
+  pokeball.webp   the PS1-style low poly Poké Ball turning (material/9.gif), in a lighter format
   law-chopper.png, pen-portrait.png
                   his ink and ballpoint drawings, photographed: the paper (lit unevenly) becomes transparent and
                   the line keeps the pen's colour
@@ -80,12 +80,20 @@ def photo(src, out, width, quality=82):
     im.save(OUT / out, quality=quality, optimize=True, progressive=True)
 
 
+def pokeball():
+    gif, frames = Image.open(SRC / '9.gif'), []
+    for k in range(gif.n_frames):
+        gif.seek(k)
+        frames.append(gif.convert('RGBA'))
+    frames[0].save(OUT / 'pokeball.webp', save_all=True, append_images=frames[1:], duration=30, loop=0, quality=75, method=4)
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     goat_ink()
     goat_pixel()
     firecat()
-    shutil.copyfile(SRC / '9.gif', OUT / 'pokeball.gif')
+    pokeball()
     drawing('law-chopper.png', 'law-chopper.png', INK)
     drawing('retrato-caneta.png', 'pen-portrait.png', (22, 35, 121))
     Image.open(SRC / 'kakashi.png').convert('RGB').quantize(48).save(OUT / 'kakashi.png', optimize=True)

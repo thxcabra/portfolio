@@ -71,6 +71,7 @@ python -m http.server 8123      # any static server works
 ```
 
 ```bash
+node tools/static.mjs           # after editing data.js: refreshes the plain text in index.html
 node check.mjs                  # logic, data and text widths
 node tools/e2e.mjs              # end-to-end flows (needs Edge or Chrome; EDGE=<path> to override)
 node tools/shots.mjs shots/     # screenshots of the game at desktop, laptop and phone sizes

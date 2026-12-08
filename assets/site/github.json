@@ -1,26 +1,25 @@
 {
  "thxcabra/Magnifyer-Glass": {
   "languages": {
-   "TypeScript": 415876,
-   "Python": 194602,
+   "TypeScript": 407220,
+   "Python": 216555,
    "PLpgSQL": 13300,
-   "CSS": 5381,
+   "CSS": 5298,
    "JavaScript": 918,
    "Dockerfile": 516
   },
   "created": "2026-05-19",
-  "pushed": "2026-10-13"
+  "pushed": "2026-12-07"
  },
- "thxcabra/replai": {
+ "thxcabra/portfolio": {
   "languages": {
-   "TypeScript": 963719,
-   "PLpgSQL": 51767,
-   "JavaScript": 11274,
-   "CSS": 2144,
-   "HTML": 831
+   "JavaScript": 320132,
+   "Python": 64341,
+   "CSS": 53076,
+   "HTML": 3519
   },
-  "created": "2026-06-01",
-  "pushed": "2026-10-13"
+  "created": "2026-10-13",
+  "pushed": "2026-12-08"
  },
  "thxcabra/PitchIQ": {
   "languages": {
@@ -32,7 +31,7 @@
    "HTML": 345
   },
   "created": "2026-07-13",
-  "pushed": "2026-10-13"
+  "pushed": "2026-12-08"
  },
  "thxcabra/Furioso-Bot": {
   "languages": {
@@ -51,16 +50,6 @@
    "HTML": 740
   },
   "created": "2026-04-17",
-  "pushed": "2026-10-13"
- },
- "thxcabra/portfolio": {
-  "languages": {
-   "JavaScript": 244423,
-   "Python": 59679,
-   "CSS": 19013,
-   "HTML": 1474
-  },
-  "created": "2026-10-13",
   "pushed": "2026-10-13"
  }
 }

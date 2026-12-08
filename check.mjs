@@ -410,4 +410,9 @@ if (existsSync(ghFile)) {
   }
 }
 
+// index.html carries the page's text (tools/static.mjs)
+const { withStatic } = await import('./tools/static.mjs');
+const indexHtml = readFileSync(here0('index.html'), 'utf8').replace(/\r\n/g, '\n');
+assert.ok(indexHtml.includes('<main class="plain">') && withStatic(indexHtml) === indexHtml, 'index.html desatualizado: rode node tools/static.mjs');
+
 console.log('check ok');
